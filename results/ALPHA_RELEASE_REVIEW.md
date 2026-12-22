@@ -71,3 +71,19 @@ Follow [RELEASE_PROCESS.md](../docs/RELEASE_PROCESS.md). The plan provides local
 ## 14. Recommendation
 
 GO for the verified local experimental macOS arm64 alpha candidate. NO-GO for public release pending remote CI, sequential package verification and explicit owner authorization. The local artifact and its checksum are prepared for review.
+
+## 15. Owner-authorized remote validation follow-up
+
+The owner authorized creating, committing and pushing codex/alpha-release-validation and opening a draft PR only. [Draft PR #1](https://github.com/ttp2410/aleapix/pull/1) is against main. Validation source commit 17a27ff822fc98515b4cf1af18654f3457627e71. The repository remains private.
+
+Reviewed all 932 candidate files and hashed their contents, including the historical restoration tar and compressed metrics. No matching credential-pattern or private-key markers were found. The [audit inventory](alpha-release/git-file-audit.tsv) records paths, sizes and hashes. The staged 933 files include that inventory, source, research evidence, small generated fixtures and upstream license notices. Raw source datasets, local release archive and executables, build directories and temporary configuration were excluded. Historical patch context and TSV empty fields produce whitespace warnings in git diff --cached --check, retained to avoid changing historical evidence. The four runtime crates declare MIT OR Apache-2.0, and project license copies match.
+
+| Runner | [Push workflow](https://github.com/ttp2410/aleapix/actions/runs/51089208585) | [PR workflow](https://github.com/ttp2410/aleapix/actions/runs/51089264809) |
+|---|---|---|
+| Ubuntu | PASS | PASS |
+| Windows | PASS | PASS |
+| macOS ARM64 | Cancelled before runner assignment | Cancelled before runner assignment |
+
+The completed Linux and Windows jobs installed and executed Rust 1.99.1 and passed formatting, strict Clippy, debug and release tests, docs, release build, CLI smoke, format package verification and package listings. Both macOS ARM64 jobs were cancelled after 15 minutes without runner allocation. GitHub check annotations report that the hosted runner did not acquire the job after multiple attempts and cite macOS ARM64 capacity constraints. A retry changes only the CI matrix runner label to macos-15-intel, a documented standard private-repository runner. The local arm64 result remains separate. Local macOS arm64 validation remains verified. No reproducible CI failure has been observed. The remote suite has not yet completed.
+
+The recommendation remains NO-GO for public release. The registry-chain validation and separate owner authorization still apply.

@@ -2,7 +2,7 @@
 
 ## 1. Executive summary
 
-Aleapix 0.1.0-alpha.1 passed the local pre-release suite on macOS arm64 and a local distribution candidate was built, extracted and smoke-tested. The repository owner explicitly selected MIT OR Apache-2.0. License texts are installed at the root and in each intended public crate. The extended fuzz campaign completed 3,160,942 executions in 61 seconds without a reported crash or timeout. Public release is **NO-GO** pending remote CI, registry-chain validation and explicit release authorization.
+Aleapix 0.1.0-alpha.1 passed the local pre-release suite on macOS arm64 and a local distribution candidate was built, extracted and smoke-tested. The repository owner explicitly selected MIT OR Apache-2.0. License texts are installed at the root and in each intended public crate. The extended fuzz campaign completed 3,160,942 executions in 61 seconds without a reported crash or timeout. Public release is **NO-GO** pending registry-chain validation and explicit release authorization. The remote retry passed Linux, Windows and Intel macOS (section 15).
 
 ## 2. Version and format
 
@@ -18,7 +18,7 @@ All six final workspace commands exited zero. The current suite has 12 tests per
 
 ## 5. Cross-platform CI
 
-macOS arm64 is locally verified on macOS 27.2.1 (26B131), Rust 1.99.1 and Cargo 1.99.1. The CI matrix covers macOS, Linux and Windows, requests Rust 1.99.1, runs the full supported test suite, smoke test, independent format package build and package listings. Runner availability and actual remote results remain unverified. No push was authorized. macOS x86_64, Linux and Windows are unverified targets, so no binaries for them are claimed.
+macOS arm64 is locally verified on macOS 27.2.1 (26B131), Rust 1.99.1 and Cargo 1.99.1. The CI matrix covers macOS, Linux and Windows, requests Rust 1.99.1, runs the full supported test suite, smoke test, independent format package build and package listings. The owner subsequently authorized the validation branch and draft PR. The remote ARM64 macOS jobs were cancelled before runner allocation. The Intel macOS runner retry and Linux/Windows jobs passed every required check, including Rust 1.99.1 installation. No distribution binaries for those additional platforms have been prepared. See section 15.
 
 ## 6. Extended fuzzing
 
@@ -62,15 +62,15 @@ The archive and API remain experimental. Supported normalized pixels are preserv
 
 ## 12. Remaining blockers
 
-Remote platform evidence and explicit release authorization are absent. The full source package publication chain can only be verified once each predecessor version is available on the registry. All local supported correctness checks passed. A project license is now approved. Release documentation and proposed commands are ready for owner review.
+Remote Linux, Windows and Intel macOS checks passed. Hosted ARM64 macOS runner checks were cancelled for capacity, but local ARM64 validation passed. Explicit release authorization is still absent. The full source package publication chain can only be verified once each predecessor version is available on the registry. All local supported correctness checks passed. A project license is now approved. Release documentation and proposed commands are ready for owner review.
 
 ## 13. Exact publication steps
 
-Follow [RELEASE_PROCESS.md](../docs/RELEASE_PROCESS.md). The plan provides local validation, approved Git staging and CI branch commands, registry dry runs in dependency order, tag and prerelease commands, artifact checks and recovery for partial publication. No commit, push, tag, cargo publish or release creation was performed.
+Follow [RELEASE_PROCESS.md](../docs/RELEASE_PROCESS.md). The plan provides local validation, approved Git staging and CI branch commands, registry dry runs in dependency order, tag and prerelease commands, artifact checks and recovery for partial publication. The authorized validation commits, branch push and draft PR were performed. No merge, tag, crate publication or GitHub Release was performed.
 
 ## 14. Recommendation
 
-GO for the verified local experimental macOS arm64 alpha candidate. NO-GO for public release pending remote CI, sequential package verification and explicit owner authorization. The local artifact and its checksum are prepared for review.
+GO for the verified local experimental macOS arm64 alpha candidate. NO-GO for public release pending sequential package verification and explicit owner authorization. The local artifact and its checksum are prepared for review.
 
 ## 15. Owner-authorized remote validation follow-up
 
@@ -84,6 +84,18 @@ Reviewed all 932 candidate files and hashed their contents, including the histor
 | Windows | PASS | PASS |
 | macOS ARM64 | Cancelled before runner assignment | Cancelled before runner assignment |
 
-The completed Linux and Windows jobs installed and executed Rust 1.99.1 and passed formatting, strict Clippy, debug and release tests, docs, release build, CLI smoke, format package verification and package listings. Both macOS ARM64 jobs were cancelled after 15 minutes without runner allocation. GitHub check annotations report that the hosted runner did not acquire the job after multiple attempts and cite macOS ARM64 capacity constraints. A retry changes only the CI matrix runner label to macos-15-intel, a documented standard private-repository runner. The local arm64 result remains separate. Local macOS arm64 validation remains verified. No reproducible CI failure has been observed. The remote suite has not yet completed.
+The completed Linux and Windows jobs installed and executed Rust 1.99.1 and passed formatting, strict Clippy, debug and release tests, docs, release build, CLI smoke, format package verification and package listings. Both macOS ARM64 jobs were cancelled after 15 minutes without runner allocation. GitHub check annotations report that the hosted runner did not acquire the job after multiple attempts and cite macOS ARM64 capacity constraints. A retry changes only the CI matrix runner label to macos-15-intel, a documented standard private-repository runner. The local arm64 result remains separate. Local macOS arm64 validation remains verified. No reproducible CI failure has been observed. The initial remote suite ended in failure solely because the two macOS ARM64 jobs were cancelled before any build steps ran.
 
-The recommendation remains NO-GO for public release. The registry-chain validation and separate owner authorization still apply.
+### Successful alternate-runner validation
+
+Source/workflow commit af40986102a1a16ef848937f87db7c80a6b7da50 was validated by the following completed runs.
+
+| Platform | [Push workflow](https://github.com/ttp2410/aleapix/actions/runs/51093058948) | [Draft PR workflow](https://github.com/ttp2410/aleapix/actions/runs/51093076470) |
+|---|---|---|
+| Ubuntu Linux | PASS | PASS |
+| Windows | PASS | PASS |
+| macOS 15 Intel | PASS | PASS |
+
+Both workflow conclusions were success. Each of the six jobs had all 17 recorded steps complete successfully. This verifies the Rust 1.99.1 runner setup and all configured required checks for the tested platforms. The [initial ARM64 cancellation annotations](alpha-release/remote-ci-arm64-final.json) and [successful retry evidence](alpha-release/remote-ci-intel-final.json) are retained. The adjustment changed only the CI runner label. There were no runtime or architectural changes.
+
+The remote validation gate is met on the three requested operating systems, with the macOS architecture distinction noted. Hosted ARM64 macOS remains unverified; the macOS ARM64 artifact passed the local smoke. The draft PR remains open and unmerged. The recommendation remains NO-GO for public release because registry-chain verification and separate owner release authorization still apply.

@@ -4,7 +4,7 @@ An adaptive lossless image-set compression and probability-aware random retrieva
 
 Aleapix stores ordered image collections and retrieval weights in one indexed ALP archive. It combines established compressors and image-set redundancy strategies so applications can reconstruct supported pixels and sample a logical image without the original files.
 
-**Experimental alpha candidate 0.1.0-alpha.1.** ALP 0.1 and the optional WebP extension ALP 0.2 are experimental. The software is suitable for trusted research fixtures and application prototypes. Local macOS arm64 validation passed. Linux and Windows CI results are pending.
+**Experimental alpha candidate 0.1.0-alpha.1.** ALP 0.1 and the optional WebP extension ALP 0.2 are experimental. The software is suitable for trusted research fixtures and application prototypes. Local macOS arm64 validation passed. Remote Linux, Windows and macOS 15 Intel validation passed using Rust 1.99.1. Hosted arm64 macOS jobs were cancelled before runner allocation.
 
 ## Installation
 

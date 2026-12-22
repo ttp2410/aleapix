@@ -1,0 +1,12 @@
+   Packaging aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core)
+warning: ignoring example `benchmark` as `examples/benchmark.rs` is not included in the published package
+warning: ignoring example `benchmark51` as `examples/benchmark51.rs` is not included in the published package
+warning: ignoring example `decode51` as `examples/decode51.rs` is not included in the published package
+error: failed to prepare local package for uploading
+
+Caused by:
+  no matching package named `aleapix-format` found
+  location searched: crates.io index
+  required by package `aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core)`
+  note: offline mode (via `--offline`) can sometimes cause surprising resolution failures
+  help: if this error is too confusing you may wish to retry without `--offline`

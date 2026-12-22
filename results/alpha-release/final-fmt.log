@@ -1,0 +1,14 @@
+Diff in /Users/paul/Documents/work/RELAX/RESEARCH/aleapix/examples/quick_start.rs:6:
+     let mut encoder = Encoder::new(EncodeOptions::default());
+     for (value, weight) in [(20, 80), (30, 15), (40, 5)] {
+         encoder.add_image(
+-            Image { width: 2, height: 2, channels: 3, pixels: vec![value; 12] },
++            Image {
++                width: 2,
++                height: 2,
++                channels: 3,
++                pixels: vec![value; 12],
++            },
+             weight,
+         )?;
+     }

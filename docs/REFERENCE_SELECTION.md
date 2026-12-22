@@ -1,0 +1,13 @@
+# Single-base selection
+
+For a group of k images and a path of m groups, directory D = 1+5m. The inner delta header H = 24+8(k+1) covers geometry and payload offsets. Each group adds five bytes to the outer directory including the base swap. Storage is D plus the sum of H+B(r)+Σᵢ≠ᵣ R(i,r), where B is the level-3 Zstandard frame and R is the compressed bytewise XOR. R(r,r) is omitted. Logical retrieval costs D+H+B(r)+R(i,r), with the last term zero for r. The directory is charged once per request.
+
+With global integer weights w and total W, a group's contribution to W E[C] excluding the directory is (H+B(r)) Σᵢ∈G wᵢ + Σᵢ≠ᵣ wᵢ R(i,r). A zero-weight base can still have the best shared frame. Hotness alone ignores this term. Use u128 arithmetic for the weighted numerator. Independent, collective and mapped duplicate frames follow the Phase 4 model. No probability metadata is serialized.
+
+## Experimental comparisons
+
+[Milestone B](../results/phase4_1/B/reference.csv) isolates one delta group per collection through eight images. It uses a separate 5% cap over the smallest delta representation. Global probabilities sum to one within this single group. The main panel instead sums group contributions without renormalizing inside groups. The oracle explicitly evaluates each logical request. The analytic expression matched its selected index in all 2,002 cases. The reference-only panel search fixes the uniform path's intervals and codecs and jointly chooses bases under the collection cap.
+
+First, last, highest weight and medoid can fail the cap. The medoid minimizes summed absolute sample differences. The screen takes 16 equally spaced 96-byte strips per image, compresses each sampled base and its sampled residuals, and orders candidates by predicted expected bytes. It measures the top two completely and continues in rank order if both fail. The comparison grants it the oracle's byte cap. Its timing includes sampling and medoid computation but excludes discovery of the exact cap. It is a heuristic for a supplied budget. Symmetric pair reuse in the production-like candidate experiment is a different comparison.
+
+The [controlled inputs](../experiments/controls41.py) hold the first image constant and replace 0, 1, 25 or 100 percent of subsequent RGB byte prefixes with seeded noise. Flat and random bases isolate reference compressibility. At eight images and a seeded 90% hot index the random-base uniform-to-aware gains were 0.036%, 0.911%, 17.773% and 44.558%. For a flat first frame and nonzero edits the gains were zero. The latter case makes moving the base too expensive. Large effects for forced XOR do not establish the same effects when independent codecs may win.

@@ -1,0 +1,83 @@
+--- src/codec.rs
++++ src/codec.rs
+@@ -49,7 +49,7 @@
+     ) -> Result<Archive> {
+         let count = pixels.len();
+         if !(1..=COUNT).contains(&count)
+-            || !matches!(side, 64 | 96 | 128 | 256 | 384 | 512 | 1024 | 1536)
++            || !matches!(side, 64 | 96 | 128 | 256 | 384)
+             || pixels.iter().any(|p| p.len() != (side * side * 3) as usize)
+             || sources.len() != count
+         {
+@@ -115,7 +115,7 @@
+ const HEADER: usize = 6 * 4;
+ 
+ impl Archive {
+-    pub(crate) fn pack(
++    fn pack(
+         method: Method,
+         side: u32,
+         count: usize,
+@@ -158,7 +158,7 @@
+         let side = field(2);
+         let count = field(1) as usize;
+         if !(1..=COUNT).contains(&count)
+-            || !matches!(side, 64 | 96 | 128 | 256 | 384 | 512 | 1024 | 1536)
++            || !matches!(side, 64 | 96 | 128 | 256 | 384)
+             || field(3) != side
+             || field(4) != 3
+         {
+--- src/main.rs
++++ src/main.rs
+@@ -319,7 +319,6 @@
+ fn main() -> Result<()> {
+     let args: Vec<_> = std::env::args().skip(1).collect();
+     match args.as_slice() {
+-        [cmd,rest @ ..] if cmd=="phase41"=> probability::refinement::run(rest),
+         [cmd,rest @ ..] if cmd=="phase4"=> probability::run(rest),
+         [cmd,root,group,n,side,mode] if cmd=="phase31"=>refine::worker(Path::new(root),group,n.parse()?,side.parse()?,mode),
+         [cmd,root,assets] if cmd=="prepare-held" => dataset::prepare_held(Path::new(root), Path::new(assets)),
+--- src/probability/bench.rs
++++ src/probability/bench.rs
+@@ -19,7 +19,7 @@
+         .collect::<Vec<_>>()
+         .join("|")
+ }
+-pub(super) fn workloads(n: usize, seed: u64) -> Result<Vec<(String, Weights)>> {
++fn workloads(n: usize, seed: u64) -> Result<Vec<(String, Weights)>> {
+     let mut state = seed;
+     let mut order: Vec<usize> = (0..n).collect();
+     shuffle(&mut order, &mut state);
+@@ -393,10 +393,7 @@
+     };
+     let n = count.parse::<usize>()?;
+     let side = side.parse::<usize>()?;
+-    if !(4..=128).contains(&n)
+-        || !matches!(side, 64 | 96 | 128 | 256 | 384 | 512 | 1024 | 1536)
+-        || rest.len() > 1
+-    {
++    if !(4..=128).contains(&n) || !matches!(side, 64 | 96 | 128 | 256 | 384) || rest.len() > 1 {
+         return Err("bad case".into());
+     }
+     let images = (0..n)
+--- src/probability/mod.rs
++++ src/probability/mod.rs
+@@ -5,7 +5,6 @@
+     dataset::Result,
+ };
+ mod bench;
+-pub(crate) mod refinement;
+ mod search;
+ pub(super) use bench::run;
+ 
+--- src/refine.rs
++++ src/refine.rs
+@@ -149,7 +149,7 @@
+ 
+ // Split at large changes in similarity to the group reference. Bound dependency
+ // spans in long runs of weakly related images.
+-pub(crate) fn boundaries(images: &[Vec<u8>]) -> Vec<usize> {
++fn boundaries(images: &[Vec<u8>]) -> Vec<usize> {
+     let mut ends = Vec::new();
+     let mut start = 0;
+     for i in 1..images.len() {

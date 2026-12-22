@@ -1,0 +1,27 @@
+   Compiling aleapix-format v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-format)
+   Compiling aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core)
+   Compiling aleapix-fuzz v0.0.0 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz)
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 5.70s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.02s
+     Running `fuzz/target/aarch64-apple-darwin/release/archive -artifact_prefix=/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz/artifacts/archive/ -max_total_time=10 -max_len=65536 -rss_limit_mb=512 /Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz/corpus/archive`
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 433464132
+INFO: Loaded 1 modules   (43192 inline 8-bit counters): 43192 [0x104fd33b0, 0x104fddc68), 
+INFO: Loaded 1 PC tables (43192 PCs): 43192 [0x104fddc68,0x1050867e8), 
+INFO:       82 files found in /Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz/corpus/archive
+INFO: seed corpus: files: 82 min: 1b max: 721b total: 14767b rss: 38Mb
+#83	INITED cov: 849 ft: 1796 corp: 67/11512b exec/s: 0 rss: 42Mb
+#584	NEW    cov: 850 ft: 1797 corp: 68/11840b lim: 720 exec/s: 0 rss: 43Mb L: 328/720 MS: 1 ShuffleBytes-
+#4955	NEW    cov: 850 ft: 1799 corp: 69/12168b lim: 756 exec/s: 0 rss: 50Mb L: 328/720 MS: 1 ShuffleBytes-
+#253323	REDUCE cov: 850 ft: 1799 corp: 69/12167b lim: 3222 exec/s: 84441 rss: 303Mb L: 128/720 MS: 3 ShuffleBytes-CopyPart-EraseBytes-
+#262144	pulse  cov: 850 ft: 1799 corp: 69/12167b lim: 3299 exec/s: 87381 rss: 303Mb
+#397624	NEW    cov: 850 ft: 1800 corp: 70/13149b lim: 4654 exec/s: 79524 rss: 303Mb L: 982/982 MS: 5 InsertRepeatedBytes-ChangeBit-CrossOver-ChangeBit-CrossOver-
+#397837	REDUCE cov: 850 ft: 1800 corp: 70/13105b lim: 4654 exec/s: 79567 rss: 303Mb L: 938/938 MS: 3 InsertByte-ChangeBinInt-EraseBytes-
+#398216	REDUCE cov: 850 ft: 1800 corp: 70/13089b lim: 4654 exec/s: 79643 rss: 303Mb L: 922/922 MS: 4 InsertByte-ShuffleBytes-InsertRepeatedBytes-EraseBytes-
+#398972	REDUCE cov: 850 ft: 1800 corp: 70/13026b lim: 4654 exec/s: 79794 rss: 303Mb L: 859/859 MS: 1 EraseBytes-
+#436526	REDUCE cov: 850 ft: 1800 corp: 70/13021b lim: 5026 exec/s: 87305 rss: 309Mb L: 854/854 MS: 4 InsertRepeatedBytes-ChangeBinInt-EraseBytes-CrossOver-
+#438223	NEW    cov: 851 ft: 1801 corp: 71/13349b lim: 5038 exec/s: 87644 rss: 310Mb L: 328/854 MS: 2 ShuffleBytes-ShuffleBytes-
+#524288	pulse  cov: 851 ft: 1801 corp: 71/13349b lim: 5890 exec/s: 74898 rss: 327Mb
+#739284	NEW    cov: 852 ft: 1802 corp: 72/13677b lim: 8026 exec/s: 73928 rss: 330Mb L: 328/854 MS: 1 ChangeBinInt-
+#748604	DONE   cov: 852 ft: 1802 corp: 72/13677b lim: 8110 exec/s: 68054 rss: 330Mb
+Done 748604 runs in 11 second(s)

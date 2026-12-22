@@ -1,0 +1,20 @@
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.07s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.02s
+     Running `fuzz/target/aarch64-apple-darwin/release/archive -artifact_prefix=/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz/artifacts/archive/ -max_total_time=10 -max_len=65536 -rss_limit_mb=512 /Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz/corpus/archive`
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 310546703
+INFO: Loaded 1 modules   (43168 inline 8-bit counters): 43168 [0x102e7b2c0, 0x102e85b60), 
+INFO: Loaded 1 PC tables (43168 PCs): 43168 [0x102e85b60,0x102f2e560), 
+INFO:       77 files found in /Users/paul/Documents/work/RELAX/RESEARCH/aleapix/fuzz/corpus/archive
+INFO: seed corpus: files: 77 min: 1b max: 721b total: 13516b rss: 38Mb
+#78	INITED cov: 850 ft: 1797 corp: 65/11275b exec/s: 0 rss: 42Mb
+#10779	REDUCE cov: 850 ft: 1797 corp: 65/11270b lim: 820 exec/s: 0 rss: 60Mb L: 130/721 MS: 1 EraseBytes-
+#30723	REDUCE cov: 850 ft: 1797 corp: 65/11269b lim: 1018 exec/s: 0 rss: 92Mb L: 720/720 MS: 4 CopyPart-EraseBytes-ShuffleBytes-InsertRepeatedBytes-
+#50561	REDUCE cov: 850 ft: 1797 corp: 65/11268b lim: 1207 exec/s: 0 rss: 124Mb L: 128/720 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+#50882	NEW    cov: 850 ft: 1799 corp: 66/11596b lim: 1207 exec/s: 0 rss: 125Mb L: 328/720 MS: 1 ShuffleBytes-
+#262144	pulse  cov: 850 ft: 1799 corp: 66/11596b lim: 3300 exec/s: 87381 rss: 304Mb
+#343375	REDUCE cov: 850 ft: 1799 corp: 66/11594b lim: 4115 exec/s: 85843 rss: 304Mb L: 144/720 MS: 2 ChangeASCIIInt-EraseBytes-
+#460008	REDUCE cov: 850 ft: 1799 corp: 66/11593b lim: 5267 exec/s: 76668 rss: 304Mb L: 129/720 MS: 3 ChangeBit-ChangeBinInt-EraseBytes-
+#524288	pulse  cov: 850 ft: 1799 corp: 66/11593b lim: 5903 exec/s: 87381 rss: 304Mb
+#836763	DONE   cov: 850 ft: 1799 corp: 66/11593b lim: 9014 exec/s: 76069 rss: 304Mb
+Done 836763 runs in 11 second(s)

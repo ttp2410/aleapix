@@ -1,0 +1,41 @@
+getrandom v0.3.4
+└── rand_core v0.9.5
+    ├── rand v0.9.5
+    │   └── aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core)
+    │       └── aleapix v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix)
+    └── rand_chacha v0.9.0
+        └── rand v0.9.5 (*)
+
+getrandom v0.4.4
+└── tempfile v3.27.0
+    └── aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core) (*)
+
+libc v0.2.192
+├── cc v1.15.0
+│   [build-dependencies]
+│   └── zstd-sys v2.2.0+zstd.1.6.0
+│       └── zstd-safe v7.4.2
+│           └── zstd v0.13.6
+│               └── aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core) (*)
+└── jobserver v0.1.36
+    └── cc v1.15.0 (*)
+
+libc v0.2.192
+├── cpufeatures v0.2.17
+│   └── sha2 v0.10.9
+│       └── aleapix-format v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-format)
+│           └── aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core) (*)
+├── errno v0.3.15
+│   └── rustix v1.1.6
+│       └── tempfile v3.27.0 (*)
+├── getrandom v0.3.4 (*)
+├── getrandom v0.4.4 (*)
+└── rustix v1.1.6 (*)
+
+miniz_oxide v0.8.9
+└── png v0.18.1
+    └── aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core) (*)
+
+miniz_oxide v0.9.1
+└── flate2 v1.1.11
+    └── png v0.18.1 (*)

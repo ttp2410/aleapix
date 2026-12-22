@@ -1,0 +1,3 @@
+# Phase 5.1 plan
+
+Phase 5's length-only implementation recompresses base frames and symmetric XOR pairs in overlapping intervals. Its format is retained for all original methods. Preserve a source snapshot and run the frozen benchmark again. Compare identical candidate order and bytes with retained, bounded and length-only payload reuse. Evaluate opt-in WebP separately using verified RGB and RGBA pixels. Review structural limits before accepting metadata and exercise malformed inputs with a bounded fuzz harness. Prepare CI for three platforms and record actual local results. The target is a measured 40% reduction in Robust median encoding, with unchanged original-family decisions.

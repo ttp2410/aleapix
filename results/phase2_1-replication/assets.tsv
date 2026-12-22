@@ -1,0 +1,17 @@
+file	sha256	url
+astronaut.png	88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png
+coffee.png	cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png
+chelsea.png	596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png
+rocket.jpg	c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/rocket.jpg
+camera.png	b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/camera.png
+clock_motion.png	f029226b28b642e80113d86622e9b215ee067a0966feaf5e60604a1e05733955	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/clock_motion.png
+hubble_deep_field.jpg	3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/hubble_deep_field.jpg
+retina.jpg	38a07f36f27f095e818aea7b96d34202c05176d30253c66733f2e00379e9e0e6	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/retina.jpg
+ui-clock.png	2c15a74a1b1ed3b52a53966a3df2901ca520b92fbfbd10503e32ddb8431e1467	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_app/tests/snapshots/clock.png
+ui-custom3d.png	0e4a90792a9876da549f3d1da9b057a078400ad15db2cc6e35f4324851137d4e	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_app/tests/snapshots/custom3d.png
+ui-easymarkeditor.png	d8f1046ee5d50d73a17009fd1f11f056b5828fedc62908d00730a6aa77125473	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_app/tests/snapshots/easymarkeditor.png
+ui-imageviewer.png	57274cec5ee7e5522073249b931ea65ead22752aea1de40666543e765c1b6b85	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_app/tests/snapshots/imageviewer.png
+ui-modals_1.png	1ac48ec9f7bde9869f1b3097e9f897b5e8df96cd6159a6ded542582dc69ab32c	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_lib/tests/snapshots/modals_1.png
+ui-modals_2.png	795e16389b31ad719050247eb9e736782380a83fa71b5b35b50e17812c8d9bdd	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_lib/tests/snapshots/modals_2.png
+ui-modals_3.png	a62a286e29aa0e0f949088ddefe01137535877408ba88778f61cbfe8d50c2261	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_lib/tests/snapshots/modals_3.png
+ui-Sliders.png	316c172a936f215afdcc45e7f5b32400e6acd759551adb2cc741f7121b9d83eb	https://media.githubusercontent.com/media/emilk/egui/0.31.1/crates/egui_demo_lib/tests/snapshots/demos/Sliders.png

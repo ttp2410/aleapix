@@ -1,0 +1,14 @@
+.cargo_vcs_info.json
+Cargo.lock
+Cargo.toml
+Cargo.toml.orig
+LICENSE-APACHE
+LICENSE-MIT
+README.md
+examples/golden.rs
+examples/golden_webp.rs
+src/cache.rs
+src/lib.rs
+tests/archive.rs
+tests/golden-webp.alp
+tests/golden.alp

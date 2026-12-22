@@ -1,0 +1,7 @@
+# Alpha limitations
+
+RGB8, RGBA8 and grayscale8 pixel arrays preserve dimensions and logical identity. CLI JPEG decoding preserves the decoded samples. High-bit-depth and grayscale-alpha inputs are rejected. Animated PNG is rejected. EXIF, ICC, embedded orientation, filenames and original encoded bytes are outside the pixel contract. Color space interpretation is not stored. The format is experimental and incompatible with private research archives.
+
+The candidate family is contiguous compatible groups of at most eight. Length evaluation recompresses selected groups and may be much slower than the historical cached bank. The candidate byte limit covers raw group scratch eligibility only, with temporary codec, allocator, input, output, and search memory excluded. The 32-state prefix frontier is approximate. Indexed reads validate accessed frames; verification decodes every logical entry. SHA-256 detects corruption without authenticating the producer. No security audit or exhaustive fuzzing has been performed.
+
+Phase 5.1 replaces repeated length-only compression by an optional bounded cache. The cap excludes input pixels, frame keys, metadata, search state, native codec memory, transient buffers and output. Retained mode is intentionally uncapped. The default codec family is unchanged. WebP writes ALP 0.2 only when chosen, and is opt-in. macOS arm64 has local validation. Linux and Windows CI are prepared but have not yet executed. Coverage-guided fuzzing supports a limited reliability claim within the tested resource bounds.

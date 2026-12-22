@@ -1,0 +1,16 @@
+group,profile,peak_rss_bytes
+trio-near,fast,5980160
+trio-near,balanced,8192000
+trio-near,compact,6324224
+trio-near,aware,6340608
+trio-near,robust,6340608
+burst-exposure,fast,15024128
+burst-exposure,balanced,25968640
+burst-exposure,compact,24215552
+burst-exposure,aware,27099136
+burst-exposure,robust,22642688
+scale-128,fast,9043968
+scale-128,balanced,12517376
+scale-128,compact,12386304
+scale-128,aware,18284544
+scale-128,robust,18120704

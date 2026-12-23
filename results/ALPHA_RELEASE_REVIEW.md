@@ -115,6 +115,16 @@ All runtime crates now declare `publish = ["crates-io"]`, version 0.1.0-alpha.1,
 | aleapix | 404 / 404 | 10 | 12.4 KiB | PASS |
 | aleapix-cli | 404 / 404 | 12 | 16.1 KiB | PASS |
 
-`cargo package --workspace --locked --allow-dirty` now succeeds with publication enabled, packaging the complete dependency chain and compiling each archive against Cargo's temporary local registry. All four locked package listings passed and include the dual licenses. The omitted core research-only benchmark examples produce expected Cargo packaging warnings. `cargo publish --dry-run -p aleapix-format --locked --allow-dirty` passed with Cargo explicitly aborting upload due to dry run. This removes the prior local package-chain build gap. Live crates.io propagation and sequential registry dry runs still require separate explicit publication authorization and the predecessor crate releases. The CI matrix now packages the whole workspace with locked dependencies. Remote results are pending for this preparation commit.
+`cargo package --workspace --locked --allow-dirty` now succeeds with publication enabled, packaging the complete dependency chain and compiling each archive against Cargo's temporary local registry. All four locked package listings passed and include the dual licenses. The omitted core research-only benchmark examples produce expected Cargo packaging warnings. `cargo publish --dry-run -p aleapix-format --locked --allow-dirty` passed with Cargo explicitly aborting upload due to dry run. This removes the prior local package-chain build gap. Live crates.io propagation and sequential registry dry runs still require separate explicit publication authorization and the predecessor crate releases. The CI matrix now packages the whole workspace with locked dependencies. The full push and draft PR matrix passed at preparation commit `5fce1efdd6e6677aae595fea9901aeb687f36566`.
 
-NO-GO for public release until the final CI matrix, owner authorization, historical metadata review, sequential registry verification and final-commit distribution artifact checks are complete.
+### Final preparation CI
+
+| Runner | [Push run](https://github.com/ttp2410/aleapix/actions/runs/51223414074) | [Draft PR run](https://github.com/ttp2410/aleapix/actions/runs/51223419764) |
+|---|---|---|
+| Ubuntu Linux | PASS | PASS |
+| Windows | PASS | PASS |
+| macOS 15 Intel | PASS | PASS |
+
+All six jobs completed successfully, with all 17 recorded steps succeeding in each job. The CI now validates all four packaged sources using the locked dependency chain and the temporary workspace registry. Rust 1.99.1 setup, version inspection, formatting, strict Clippy, debug and release tests, documentation, release build, CLI smoke and package listings all passed. The local macOS ARM64 suite also exited successfully, including 12 tests per profile, but the release-test output repeated the earlier `rust-objcopy` missing-libLLVM stripping warning. The fresh distribution build and extracted binary smoke must be repeated from the ultimately authorized release commit, with target-specific notices and checksums.
+
+GO for final alpha preparation on the tested platforms. NO-GO for public release until owner authorization, historical metadata review, sequential live registry verification and final-commit distribution artifact checks are complete. The hosted macOS ARM64 matrix has still not been validated. No merge, upload, tag, release or visibility change was made.

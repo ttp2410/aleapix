@@ -21,13 +21,13 @@ The release candidate remains 0.1.0-alpha.1. Local builds, fixture decoding, tes
 - [x] Rechecked all four crate names via API and sparse index. All returned HTTP 404 at query time.
 - [x] All four packages built from packaged source with Cargo's temporary workspace registry and locked dependencies.
 - [x] Format crate publication dry run passed without uploading.
-- [ ] Full CI matrix on the final preparation commit (pending remote run).
+- [x] Full CI matrix on preparation commit `5fce1efdd6e6677aae595fea9901aeb687f36566`. All six jobs and 17 steps per job passed (see section 16 of the release review).
 - [ ] Owner review of historical local paths and Git author metadata before public repository visibility.
 - [ ] Separate owner authorization for merge, publication, tagging, release creation and any visibility change.
 - [ ] Sequential registry dry runs and availability checks immediately before actual publication, in dependency order.
 - [ ] Reproduce and smoke-test the distribution artifact from the final authorized release commit; verify checksum and notices.
 
-Public release remains NO-GO pending authorization, final CI and registry checks. Historical results below are retained for traceability.
+Public release remains NO-GO pending owner authorization, historical metadata review, live registry checks and final artifact verification. Historical results below are retained for traceability.
 
 ## Remote alpha validation branch
 

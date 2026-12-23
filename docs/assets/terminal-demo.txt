@@ -1,0 +1,11 @@
+$ aleapix pack docs/assets/demo --profile robust --progress \
+    --weights docs/assets/demo/weights.json -o demo.alp
+Reading image 1 of 3
+Reading image 2 of 3
+Reading image 3 of 3
+Selecting compression and writing archive
+Archive complete
+$ aleapix verify demo.alp
+Verified
+$ aleapix random demo.alp --seed 42 -o random.png
+0

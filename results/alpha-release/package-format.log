@@ -1,0 +1,8 @@
+   Packaging aleapix-format v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-format)
+    Packaged 8 files, 28.8KiB (9.5KiB compressed)
+   Verifying aleapix-format v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-format)
+   Compiling libc v0.2.192
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling aleapix-format v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/target/package/aleapix-format-0.1.0-alpha.1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.52s

@@ -1,0 +1,91 @@
+# Alpha release process
+
+Version 0.1.0-alpha.1, proposed tag v0.1.0-alpha.1. All four public-facing crates use this version and exact internal registry requirements alongside local paths. The dependency order is aleapix-format, aleapix-core, then aleapix (facade) and aleapix-cli in either order. The CLI executable is aleapix. The research and fuzz packages remain private.
+
+## Reproduce local preparation
+
+Use Rust 1.99.1, from the repository root. Each validation output directory must be new.
+
+```sh
+python3 scripts/validate_release.py results/alpha-repeat
+cargo test --release --locked -p aleapix-cli --test release_smoke -- --nocapture
+cargo run --locked --example quick_start -- /tmp/aleapix-quick-start.alp
+cargo install --path crates/aleapix-cli --locked
+cargo package --workspace --locked --allow-dirty
+cargo publish --dry-run -p aleapix-format --locked --allow-dirty
+cargo package -p aleapix-core --list --locked --allow-dirty
+cargo package -p aleapix-cli --list --locked --allow-dirty
+cargo package -p aleapix --list --locked --allow-dirty
+```
+
+The extended target can be run with the installed cargo-fuzz and nightly:
+
+```sh
+python3 scripts/prepare_release_fuzz.py
+cargo +nightly fuzz run release_archive fuzz/corpus/release -- -max_total_time=60 -max_len=65536 -rss_limit_mb=512 -timeout=5
+```
+
+A macOS arm64 staging build and artifact can be recreated with a new notice directory and output name:
+
+```sh
+cargo build --workspace --release --locked --target-dir target/alpha-release-build
+python3 scripts/collect_release_notices.py /tmp/aleapix-notices
+python3 scripts/build_release_artifact.py target/alpha-release-build/release/aleapix /tmp/aleapix-notices /tmp/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz
+shasum -a 256 /tmp/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz
+```
+
+The artifact script checks the extracted executable with the release smoke test and preserves the project and dependency notices. No public registry access is needed for local workspace execution with dependencies cached.
+
+## Owner-authorized remote validation
+
+The reviewed implementation and research history are committed on `codex/alpha-release-validation`. [Draft PR #1](https://github.com/ttp2410/aleapix/pull/1) targets main. Owner authorization covers preparation, commits, pushes and CI validation on this branch. Review staged changes, preserve history and use ordinary pushes.
+
+```sh
+git switch codex/alpha-release-validation
+git status --short --ignored
+git diff --cached --stat
+git diff --cached --check
+git push origin codex/alpha-release-validation
+gh run list --branch codex/alpha-release-validation
+```
+
+Review the specific run with `gh run view RUN_ID` and `gh run watch RUN_ID --exit-status`. Verify all jobs on Ubuntu, Windows and macOS 15 Intel with Rust 1.99.1. Local macOS ARM64 validation is recorded separately. Recheck public name availability immediately before publication. Review historical machine-local paths and Git author metadata with the owner before making the repository public.
+
+## Owner-authorized publication
+
+The four runtime manifests now explicitly allow crates.io publication. Research and fuzz packages retain `publish = false`. Cargo workspace packaging builds the four archives against a temporary local registry, while actual registry installation requires the predecessor versions to become available on crates.io. Obtain separate owner authorization for merging, public distribution, publication, tagging and release creation. Once remote validation has passed and main contains the exact authorized release commit:
+
+```sh
+git switch main
+git pull --ff-only origin main
+git status --short
+cargo test --workspace --release --locked
+cargo package -p aleapix-format --locked
+cargo publish --dry-run -p aleapix-format --locked
+cargo publish -p aleapix-format --locked
+```
+
+Wait until the exact version resolves from crates.io, then execute each pair in order after the dependency is available.
+
+```sh
+cargo publish --dry-run -p aleapix-core --locked
+cargo publish -p aleapix-core --locked
+cargo publish --dry-run -p aleapix --locked
+cargo publish -p aleapix --locked
+cargo publish --dry-run -p aleapix-cli --locked
+cargo publish -p aleapix-cli --locked
+```
+
+After the corresponding crates are published and the validated artifact is reproduced from the final commit, create the tag and GitHub release only with authorization:
+
+```sh
+git tag -a v0.1.0-alpha.1 -m "Aleapix first experimental alpha"
+git push origin v0.1.0-alpha.1
+gh release create v0.1.0-alpha.1 results/alpha-release/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz results/alpha-release/SHA256SUMS --title "Aleapix v0.1.0-alpha.1 — First Experimental Alpha" --notes-file docs/releases/v0.1.0-alpha.1.md --prerelease --verify-tag
+```
+
+Upload only artifacts built and smoke-tested for the final source, with matching checksums. Publish announcements only after confirming registry and artifact availability.
+
+## Recovery
+
+If a crate publishes and a dependent package fails, keep the published version and tag history intact. Determine whether the issue is registry propagation or a package/compile problem. Retry only unpublished packages when fixes require no change to published crates. If a published crate needs changes, prepare a new alpha version with consistent dependencies and fresh validation. Yanking a defective version requires owner review and does not remove existing locks. Avoid rewriting public history. An incorrect release artifact may be withdrawn and replaced only after owner approval and documentation of the replacement checksum. Do not overwrite published crate versions.

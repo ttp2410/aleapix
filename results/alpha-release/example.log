@@ -1,0 +1,6 @@
+   Compiling aleapix-format v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-format)
+   Compiling aleapix-core v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-core)
+   Compiling aleapix v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.02s
+     Running `target/debug/examples/quick_start /tmp/aleapix-release-quick-start.alp`
+Selected 0: 12 bytes

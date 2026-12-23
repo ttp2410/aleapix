@@ -1,0 +1,5 @@
+package	http_status	observation
+aleapix	404	No crate returned at query time
+aleapix-core	404	No crate returned at query time
+aleapix-format	404	No crate returned at query time
+aleapix-cli	404	No crate returned at query time

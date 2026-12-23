@@ -1,0 +1,109 @@
+   Compiling aleapix-cli v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running tests/release_smoke.rs (target/debug/deps/release_smoke-ce07c3ba28381ba8)
+
+running 1 test
+$ aleapix pack /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/images ảnh --weights /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/weights.json --profile robust -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp
+exit=exit status: 0
+
+$ aleapix pack /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/images ảnh -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp
+exit=exit status: 1
+aleapix: I/O: File exists (os error 17)
+
+$ aleapix inspect /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp --json
+exit=exit status: 0
+{
+  "archive_bytes": 515,
+  "expected_retrieval_bytes": 385.0,
+  "format_version": "0.1",
+  "groups": 3,
+  "image_count": 3,
+  "images": [
+    {
+      "channels": 3,
+      "group": 0,
+      "height": 9,
+      "index": 0,
+      "method": 1,
+      "payload_bytes": 91,
+      "weight": 0,
+      "width": 11
+    },
+    {
+      "channels": 4,
+      "group": 1,
+      "height": 12,
+      "index": 1,
+      "method": 1,
+      "payload_bytes": 97,
+      "weight": 9,
+      "width": 8
+    },
+    {
+      "channels": 1,
+      "group": 2,
+      "height": 5,
+      "index": 2,
+      "method": 2,
+      "payload_bytes": 39,
+      "weight": 0,
+      "width": 6
+    }
+  ],
+  "metadata_bytes": 288,
+  "pixel_bytes": 711
+}
+
+$ aleapix inspect /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp
+exit=exit status: 0
+ALP 0.1 | 3 images | 515 bytes | 288 metadata bytes | 711 raw pixel bytes
+{"channels":3,"group":0,"height":9,"index":0,"method":1,"payload_bytes":91,"weight":0,"width":11}
+{"channels":4,"group":1,"height":12,"index":1,"method":1,"payload_bytes":97,"weight":9,"width":8}
+{"channels":1,"group":2,"height":5,"index":2,"method":2,"payload_bytes":39,"weight":0,"width":6}
+
+$ aleapix verify /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp
+exit=exit status: 0
+Verified
+
+$ aleapix extract /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp --index 0 -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/image.png
+exit=exit status: 0
+
+$ aleapix extract /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp --index 1 -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/image.png
+exit=exit status: 1
+aleapix: failed to persist temporary file: File exists (os error 17)
+
+$ aleapix extract /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp --index 3 -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/image.png
+exit=exit status: 1
+aleapix: invalid archive: index
+
+$ aleapix random /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp --seed 42 -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/random-0.png
+exit=exit status: 0
+1
+
+$ aleapix random /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp --seed 42 -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/random-1.png
+exit=exit status: 0
+1
+
+$ aleapix unpack /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/extracted
+exit=exit status: 0
+
+$ aleapix unpack /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp -o /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/extracted
+exit=exit status: 1
+aleapix: File exists (os error 17)
+
+$ aleapix verify /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/v01.alp
+exit=exit status: 0
+Verified
+
+$ aleapix verify /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/v02.alp
+exit=exit status: 0
+Verified
+
+$ aleapix verify /var/folders/kg/272mwdqs2nq7gmlhxrt5mq7m0000gn/T/.tmp2wYKlz/demo.alp
+exit=exit status: 1
+aleapix: integrity mismatch
+
+test release_smoke ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+

@@ -1,0 +1,5 @@
+  Installing aleapix-cli v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-cli)
+    Finished `release` profile [optimized] target(s) in 0.12s
+  Installing /tmp/aleapix-alpha-local-install/bin/aleapix
+   Installed package `aleapix-cli v0.1.0-alpha.1 (/Users/paul/Documents/work/RELAX/RESEARCH/aleapix/crates/aleapix-cli)` (executable `aleapix`)
+warning: be sure to add `/tmp/aleapix-alpha-local-install/bin` to your PATH to be able to run the installed binaries

@@ -1,0 +1,17 @@
+[package]
+name = "aleapix-format"
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.99.1"
+repository = "https://github.com/ttp2410/aleapix"
+documentation = "https://github.com/ttp2410/aleapix/tree/main/docs"
+readme = "README.md"
+keywords = ["compression", "images", "archive", "lossless"]
+categories = ["compression", "multimedia::images"]
+description = "Experimental ALP archive metadata, integrity and resource limits"
+license = "MIT OR Apache-2.0"
+publish = ["crates-io"]
+include = ["/src/**", "/tests/**", "/examples/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+[dependencies]
+sha2 = "0.10.9"
+thiserror = "2"

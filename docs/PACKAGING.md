@@ -1,0 +1,3 @@
+# Alpha packaging
+
+Cargo package contents use explicit inclusion patterns for source, fixtures and examples. The dependency license inventory is recorded in results/phase5/dependency-licenses.txt from Cargo metadata. Direct choices include SHA-256, Zstandard, PNG, rand, tempfile, clap, image, serde_json and thiserror, with permissive license options listed in that inventory. Transitive license declarations require confirmation before redistribution. The repository had no project LICENSE, so a project license remains an owner decision. Packages are marked publish=false and local tooling can install the CLI from its directory. No assets from historical datasets are included.

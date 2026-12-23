@@ -1,0 +1,9 @@
+trials=31
+warmups=1
+order_seed=0x416c65615f323031
+collections=10
+methods=6
+zstd_level=3
+source_manifest_sha256=fc59d6570788ae1241142075e85164e87941e564d7c7f7613249e8a809047719
+executable_sha256=a52b048dece2be1dfc8aec1849d2332d7fac6d0fac77ed1daf58aad93f999191
+build_profile=release

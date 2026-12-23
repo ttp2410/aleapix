@@ -1,0 +1,4 @@
+b82d7f3f790c7446d2f22a43be8883c7a73d7f4d17f1dde8719024d34d6bcfe0  target/release/aleapix
+0f408ef44fd85813ed4ba73e46da262677a8ff71b8c8f1a12c9c8169890a0101  crates/aleapix-core/tests/golden-webp.alp
+6ffef819fb78f2adb5ab19a93e59a0cbddd5b812899f546a3a00eb56577a5126  crates/aleapix-core/tests/golden.alp
+8ef3667d58bc2d551c8e8d8394e4c262390927b4ac266f43ca1d769c54469175  Cargo.lock

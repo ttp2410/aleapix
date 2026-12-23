@@ -1,0 +1,4 @@
+file	sha256	url
+brick.png	7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/brick.png
+grass.png	b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/grass.png
+gravel.png	c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12	https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/gravel.png

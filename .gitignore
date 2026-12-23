@@ -1,0 +1,67 @@
+# Rust build artifacts
+/target/
+
+# Local datasets and generated experiment results
+/datasets/*
+!/datasets/README.md
+/results/*
+!/results/README.md
+!/results/PHASE_2_REVIEW.md
+!/results/PHASE_2_1_REVIEW.md
+!/results/phase2_1-baseline/
+/results/phase2_1-baseline/*
+!/results/phase2_1-baseline/*.csv
+!/results/phase2_1-baseline/*.tsv
+!/results/phase2_1-baseline/*.txt
+!/results/phase2_1-baseline/report.md
+!/results/phase2_1-replication/
+/results/phase2_1-replication/*
+!/results/phase2_1-replication/*.csv
+!/results/phase2_1-replication/*.tsv
+!/results/phase2_1-replication/*.txt
+!/results/phase2_1-replication/report.md
+!/results/phase2-baseline/
+/results/phase2-baseline/*
+!/results/phase2-baseline/*.csv
+!/results/phase2-baseline/report.md
+
+# Local editor and operating-system files
+/.idea/
+/.vscode/
+.DS_Store
+*.swp
+
+# Separate experimental Cargo package
+/experiments/target/
+
+# Reviewed Phase 3 run
+!/results/PHASE_3_REVIEW.md
+!/results/phase3/
+
+# Published Phase 3.1 experiment
+!/results/PHASE_3_1_REVIEW.md
+!/results/phase3_1/
+
+# Phase 4 research outputs
+!/results/PHASE_4_REVIEW.md
+!/results/phase4/
+
+!/results/phase4_1/
+!/results/PHASE_4_1_REVIEW.md
+
+!/results/phase4_2/
+!/results/PHASE_4_2_REVIEW.md
+
+!/results/phase5/
+!/results/PHASE_5_REVIEW.md
+
+!/results/phase5_1/
+!/results/PHASE_5_1_REVIEW.md
+/fuzz/target/
+/fuzz/artifacts/
+
+!/results/alpha-release/
+!/results/ALPHA_RELEASE_REVIEW.md
+
+# Local candidate distribution binary (publish only with owner approval)
+/results/alpha-release/*.tar.gz

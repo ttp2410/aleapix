@@ -1,0 +1,21 @@
+[workspace]
+members = ["crates/aleapix-format", "crates/aleapix-core", "crates/aleapix-cli"]
+exclude = ["experiments"]
+resolver = "3"
+
+[package]
+name = "aleapix"
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.99.1"
+repository = "https://github.com/ttp2410/aleapix"
+documentation = "https://github.com/ttp2410/aleapix/tree/main/docs"
+readme = "README.md"
+keywords = ["compression", "images", "archive", "lossless"]
+categories = ["compression", "multimedia::images"]
+description = "Experimental Aleapix Rust library facade"
+license = "MIT OR Apache-2.0"
+publish = ["crates-io"]
+include = ["/src/**", "/tests/**", "/examples/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+[dependencies]
+aleapix-core = { path = "crates/aleapix-core", version = "=0.1.0-alpha.1" }

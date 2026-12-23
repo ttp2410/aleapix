@@ -1,0 +1,407 @@
+--- Cargo.lock
++++ Cargo.lock
+@@ -13,12 +13,9 @@
+ version = "0.1.0"
+ dependencies = [
+  "image",
+- "image-webp",
+  "libc",
+  "png",
+  "sha2",
+- "tar",
+- "zip",
+  "zstd",
+ ]
+ 
+@@ -112,28 +109,12 @@
+ ]
+ 
+ [[package]]
+-name = "equivalent"
+-version = "1.0.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+-
+-[[package]]
+ name = "fdeflate"
+ version = "0.3.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
+ dependencies = [
+  "simd-adler32",
+-]
+-
+-[[package]]
+-name = "filetime"
+-version = "0.2.29"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759"
+-dependencies = [
+- "cfg-if",
+- "libc",
+ ]
+ 
+ [[package]]
+@@ -173,12 +154,6 @@
+  "libc",
+  "r-efi",
+ ]
+-
+-[[package]]
+-name = "hashbrown"
+-version = "0.17.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+ 
+ [[package]]
+ name = "image"
+@@ -196,26 +171,6 @@
+ ]
+ 
+ [[package]]
+-name = "image-webp"
+-version = "0.2.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "525e9ff3e1a4be2fbea1fdf0e98686a6d98b4d8f937e1bf7402245af1909e8c3"
+-dependencies = [
+- "byteorder-lite",
+- "quick-error",
+-]
+-
+-[[package]]
+-name = "indexmap"
+-version = "2.15.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+-dependencies = [
+- "equivalent",
+- "hashbrown",
+-]
+-
+-[[package]]
+ name = "jobserver"
+ version = "0.1.36"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -230,12 +185,6 @@
+ version = "0.2.192"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+-
+-[[package]]
+-name = "memchr"
+-version = "2.8.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
+ name = "miniz_oxide"
+@@ -302,12 +251,6 @@
+ checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
+ 
+ [[package]]
+-name = "quick-error"
+-version = "2.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3"
+-
+-[[package]]
+ name = "r-efi"
+ version = "7.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -337,22 +280,6 @@
+ checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
+ 
+ [[package]]
+-name = "tar"
+-version = "0.4.46"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840"
+-dependencies = [
+- "filetime",
+- "libc",
+-]
+-
+-[[package]]
+-name = "typed-path"
+-version = "0.12.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e28f89b80c87b8fb0cf04ab448d5dd0dd0ade2f8891bae878de66a75a28600e"
+-
+-[[package]]
+ name = "typenum"
+ version = "1.20.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -365,18 +292,6 @@
+ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+ 
+ [[package]]
+-name = "zip"
+-version = "7.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cc12baa6db2b15a140161ce53d72209dacea594230798c24774139b54ecaa980"
+-dependencies = [
+- "crc32fast",
+- "indexmap",
+- "memchr",
+- "typed-path",
+-]
+-
+-[[package]]
+ name = "zlib-rs"
+ version = "0.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+--- Cargo.toml
++++ Cargo.toml
+@@ -10,6 +10,3 @@
+ zstd = "0.13.3"
+ image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+ libc = "0.2"
+-zip = { version = "=7.4.0", default-features = false }
+-tar = { version = "=0.4.46", default-features = false }
+-image-webp = "=0.2.4"
+--- freeze4.py
++++ freeze4.py
+@@ -6,14 +6,6 @@
+ import sys
+ 
+ dest=Path(sys.argv[1]).resolve()
+-if Path("experiments/phase41.patch").exists():
+-    import tempfile
+-    from freeze41 import restore
+-    with tempfile.TemporaryDirectory() as tmp:
+-        root=Path(tmp,"prior")
+-        restore(root)
+-        subprocess.run([sys.executable,"experiments/freeze4.py",dest],cwd=root,check=True)
+-    raise SystemExit
+ dest.mkdir()
+ for name in ["experiments","results"]:
+     shutil.copytree(name,dest/name,ignore=shutil.ignore_patterns("target","refinement","phase4_1","__pycache__","*41.py","*41.rs","assets41.sha256","phase4.patch","freeze4.py","PHASE_4_1_REVIEW.md"))
+--- src/main.rs
++++ src/main.rs
+@@ -319,7 +319,6 @@
+ fn main() -> Result<()> {
+     let args: Vec<_> = std::env::args().skip(1).collect();
+     match args.as_slice() {
+-        [cmd,rest @ ..] if cmd=="phase42"=> probability::refinement::practical::run(rest),
+         [cmd,rest @ ..] if cmd=="phase41"=> probability::refinement::run(rest),
+         [cmd,rest @ ..] if cmd=="phase4"=> probability::run(rest),
+         [cmd,root,group,n,side,mode] if cmd=="phase31"=>refine::worker(Path::new(root),group,n.parse()?,side.parse()?,mode),
+--- src/probability/refinement/cache.rs
++++ src/probability/refinement/cache.rs
+@@ -1,5 +1,5 @@
+ use super::*;
+-use std::collections::{HashMap, VecDeque};
++use std::collections::HashMap;
+ 
+ #[derive(Hash, PartialEq, Eq, Clone, Debug)]
+ enum Frame {
+@@ -21,9 +21,6 @@
+     pub graph: Graph,
+     pub calls: usize,
+     pub hits: usize,
+-    pub evicted: usize,
+-    pub peak_payload: usize,
+-    pub scratch_bytes: usize,
+ }
+ impl<'a> Cache<'a> {
+     fn compress(&mut self, key: &Frame) -> Result<Vec<u8>> {
+@@ -60,42 +57,12 @@
+         old: bool,
+         keep: bool,
+     ) -> Result<Self> {
+-        Self::limited(data, side, max, old, if keep { usize::MAX } else { 0 })
+-    }
+-    // The bounded pool covers retained payload capacities and the shared
+-    // input scratch. Keep lengths after FIFO eviction for exact planning.
+-    pub fn limited(
+-        data: &'a [Vec<u8>],
+-        side: u32,
+-        max: usize,
+-        old: bool,
+-        limit: usize,
+-    ) -> Result<Self> {
+-        let bounded = limit != 0 && limit != usize::MAX;
+-        let reserve = if bounded {
+-            data[0].len() * data.len().min(max)
+-        } else {
+-            0
+-        };
+-        if reserve > limit {
+-            return Err("scratch exceeds pool".into());
+-        }
+-        let scratch = Vec::with_capacity(reserve);
+-        let scratch_bytes = scratch.capacity();
+-        let available = limit
+-            .checked_sub(scratch_bytes)
+-            .ok_or("scratch exceeds pool")?;
+-        let mut fifo = VecDeque::new();
+-        let mut retained = 0;
+         let mut this = Self {
+             data,
+             side,
+             frames: HashMap::new(),
+             recipes: vec![],
+-            scratch,
+-            scratch_bytes,
+-            evicted: 0,
+-            peak_payload: 0,
++            scratch: vec![],
+             graph: Graph::new(data.len()),
+             calls: 0,
+             hits: 0,
+@@ -161,30 +128,10 @@
+                             this.hits += 1;
+                             *len
+                         } else {
+-                            let mut bytes = this.compress(key)?;
+-                            if bounded {
+-                                bytes.shrink_to_fit();
+-                            }
++                            let bytes = this.compress(key)?;
+                             let len = bytes.len();
+-                            let capacity = bytes.capacity();
+-                            let payload = if capacity <= available {
+-                                while retained > available - capacity {
+-                                    let victim = fifo.pop_front().ok_or("cache accounting")?;
+-                                    let slot = &mut this.frames.get_mut(&victim).unwrap().1;
+-                                    retained -= slot.capacity();
+-                                    *slot = Vec::new();
+-                                    this.evicted += 1;
+-                                }
+-                                if bounded {
+-                                    fifo.push_back(key.clone());
+-                                }
+-                                retained += capacity;
+-                                this.peak_payload = this.peak_payload.max(retained);
+-                                bytes
+-                            } else {
+-                                vec![]
+-                            };
+-                            this.frames.insert(key.clone(), (len, payload));
++                            this.frames
++                                .insert(key.clone(), (len, if keep { bytes } else { vec![] }));
+                             len
+                         };
+                         lengths.push(len);
+@@ -211,10 +158,6 @@
+                     this.recipes.push(Recipe { frames, map });
+                 }
+             }
+-        }
+-        this.scratch_bytes = this.scratch.capacity();
+-        if bounded && this.scratch_bytes + this.peak_payload > limit {
+-            return Err("pool limit exceeded".into());
+         }
+         Ok(this)
+     }
+--- src/probability/refinement/file.rs
++++ src/probability/refinement/file.rs
+@@ -7,8 +7,6 @@
+     pub bytes: usize,
+     pub reads: usize,
+     pub seek_us: f64,
+-    pub lookup_us: f64,
+-    pub io_us: f64,
+ }
+ struct Reader {
+     f: fs::File,
+@@ -23,7 +21,6 @@
+         self.f.read_exact(&mut bytes)?;
+         self.stats.bytes += n;
+         self.stats.reads += 1;
+-        self.stats.io_us += t.elapsed().as_secs_f64() * 1e6;
+         Ok(bytes)
+     }
+ }
+@@ -43,37 +40,11 @@
+ }
+ impl Indexed {
+     pub fn open(path: &Path) -> Result<Self> {
+-        Ok(Self::load(path, false)?.0)
+-    }
+-    pub fn embedded(path: &Path) -> Result<(Self, Weights)> {
+-        let (file, w) = Self::load(path, true)?;
+-        Ok((file, w.ok_or("missing weights")?))
+-    }
+-    fn load(path: &Path, embedded: bool) -> Result<(Self, Option<Weights>)> {
+         let f = fs::File::open(path)?;
+-        let mut len = usize::try_from(f.metadata()?.len())?;
++        let len = usize::try_from(f.metadata()?.len())?;
+         let mut reader = Reader {
+             f,
+             stats: Stats::default(),
+-        };
+-        let weights = if embedded {
+-            let count = reader.range(len.checked_sub(1).ok_or("empty archive")?, 1)?[0] as usize;
+-            if !(1..=128).contains(&count) {
+-                return Err("invalid probability count".into());
+-            }
+-            len = len
+-                .checked_sub(1 + 8 * count)
+-                .ok_or("truncated probability record")?;
+-            let values = reader
+-                .range(len, 8 * count)?
+-                .as_chunks::<8>()
+-                .0
+-                .iter()
+-                .map(|v| u64::from_le_bytes(*v))
+-                .collect();
+-            Some(Weights::new(values)?)
+-        } else {
+-            None
+         };
+         let k = reader.range(0, 1)?[0] as usize;
+         if !(1..=128).contains(&k) {
+@@ -156,22 +127,18 @@
+             });
+             pos = end;
+         }
+-        if pos != len || count > 128 || weights.as_ref().is_some_and(|w| w.values.len() != count) {
++        if pos != len || count > 128 {
+             return Err("invalid archive length".into());
+         }
+-        Ok((
+-            Self {
+-                metadata: reader.stats,
+-                reader,
+-                groups,
+-                side,
+-                count,
+-            },
+-            weights,
+-        ))
++        Ok(Self {
++            metadata: reader.stats,
++            reader,
++            groups,
++            side,
++            count,
++        })
+     }
+     pub fn decode(&mut self, mut i: usize) -> Result<(Vec<u8>, Stats)> {
+-        let start = Instant::now();
+         let g = self
+             .groups
+             .iter()
+@@ -191,10 +158,7 @@
+         } else {
+             i
+         };
+-        self.reader.stats = Stats {
+-            lookup_us: start.elapsed().as_secs_f64() * 1e6,
+-            ..Stats::default()
+-        };
++        self.reader.stats = Stats::default();
+         let mut read = |slot: usize| {
+             self.reader
+                 .range(g.offsets[slot], g.offsets[slot + 1] - g.offsets[slot])
+--- src/probability/refinement/mod.rs
++++ src/probability/refinement/mod.rs
+@@ -6,7 +6,6 @@
+ mod cache;
+ mod file;
+ mod panel;
+-pub(crate) mod practical;
+ mod profile;
+ mod reference;
+ use cache::Cache;

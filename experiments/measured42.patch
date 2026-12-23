@@ -1,0 +1,17 @@
+--- src/probability/refinement/practical/mod.rs
++++ src/probability/refinement/practical/mod.rs
+@@ -1,6 +1,5 @@
+ //! Phase 4.2 experiments. Keep policy costs in integer weighted bytes.
+ use super::*;
+-mod ablation;
+ mod deploy;
+ mod memory;
+ mod retrieval;
+@@ -151,7 +150,6 @@
+         return Err("invalid pixels".into());
+     }
+     match mode.as_str() {
+-        "bases" => ablation::run(&data, side, seed),
+         "deploy" => retrieval::experiment(&data, side, seed, opts),
+         "memory" if opts.len() == 2 => memory::run(&data, side, seed, &opts[0], &opts[1]),
+         "audit" if opts.is_empty() => audit(&data, side, seed, 0),

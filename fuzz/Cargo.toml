@@ -1,0 +1,25 @@
+[package]
+name = "aleapix-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+[package.metadata]
+cargo-fuzz = true
+[dependencies]
+aleapix-core = { path = "../crates/aleapix-core" }
+libfuzzer-sys = "0.4"
+sha2 = "0.10"
+[workspace]
+[[bin]]
+name = "archive"
+path = "fuzz_targets/archive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "release_archive"
+path = "fuzz_targets/release_archive.rs"
+test = false
+doc = false
+bench = false

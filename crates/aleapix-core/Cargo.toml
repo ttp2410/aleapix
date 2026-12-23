@@ -10,7 +10,7 @@ keywords = ["compression", "images", "archive", "lossless"]
 categories = ["compression", "multimedia::images"]
 description = "Adaptive lossless image-set archives and weighted random retrieval"
 license = "MIT OR Apache-2.0"
-publish = false
+publish = ["crates-io"]
 include = ["/src/**", "/tests/**", "/examples/golden.rs", "/examples/golden_webp.rs", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 [dependencies]
 aleapix-format = { path = "../aleapix-format", version = "=0.1.0-alpha.1" }

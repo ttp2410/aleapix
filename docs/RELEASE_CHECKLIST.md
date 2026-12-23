@@ -2,49 +2,36 @@
 
 The release candidate remains 0.1.0-alpha.1. Local builds, fixture decoding, tests, package contents, dependency declarations, benchmark reproduction and platform validation are required for the assessment. Project license needs explicit owner selection. Remote publication requires separate approval.
 
-## Phase 5.1 assessment
+## Completed preparation
 
-- [x] Local macOS arm64 release build, formatting, Clippy, debug/release tests and documentation.
-- [x] Versioned fixtures and standalone CLI workflow including Unicode and spaces.
-- [x] Same-family regression measurements and opt-in codec evaluation.
-- [x] Coverage-guided fuzz runs and retained corpus.
-- [x] Package content lists, dependency license inventory, artifact hashes.
-- [x] CI matrix configured for macOS, Linux, Windows.
-- [x] Observed remote Linux, Windows and Intel macOS results (see final follow-up).
-- [ ] Owner selects project license and grants publication approval.
-- [ ] Investigate release artifact stripping toolchain warning and broader platform/runtime allocation testing before public distribution.
+- [x] Owner selected MIT OR Apache-2.0. Root and crate license files match.
+- [x] Local macOS ARM64 formatting, strict Clippy, debug/release tests, documentation and release build passed.
+- [x] Versioned fixtures, heterogeneous pixel smoke tests, CLI installation and facade example passed.
+- [x] Extended fuzzing completed, with retained corpus and no reported crash or timeout.
+- [x] Local macOS ARM64 artifact built, extracted, checksum and smoke verified. Fresh build had no earlier stripping warning.
+- [x] Dependency declarations, license inventory, research evidence and package contents reviewed.
+- [x] Validation branch committed and pushed with owner authorization. Draft PR #1 opened against main.
+- [x] Previous remote Ubuntu, Windows and Intel macOS matrices passed. Hosted ARM64 macOS allocation remains unverified.
 
-## Pre-release audit
+## Final alpha preparation
 
-- [x] Repository reviewed. Local main has one initial commit and substantial uncommitted research and engineering files.
-- [ ] Resolve owner license and package registry availability.
-- [ ] Complete fresh workspace validation and extended fuzzing.
-- [ ] Verify local binary and smoke test; inspect package contents.
-- [x] Remote CI on all three operating systems (Intel macOS retry).
-- [ ] Obtain explicit authorization before staging the final release commit, push, tag or publication.
+- [x] Re-reviewed draft PR #1 and all tracked repository files. Raw datasets, local binaries and build directories remain excluded.
+- [x] Four runtime crates explicitly allow crates.io publication; experiments and fuzz stay private.
+- [x] Confirmed `0.1.0-alpha.1`, exact internal version pins, Rust 1.99.1 and MIT OR Apache-2.0 metadata.
+- [x] Rechecked all four crate names via API and sparse index. All returned HTTP 404 at query time.
+- [x] All four packages built from packaged source with Cargo's temporary workspace registry and locked dependencies.
+- [x] Format crate publication dry run passed without uploading.
+- [ ] Full CI matrix on the final preparation commit (pending remote run).
+- [ ] Owner review of historical local paths and Git author metadata before public repository visibility.
+- [ ] Separate owner authorization for merge, publication, tagging, release creation and any visibility change.
+- [ ] Sequential registry dry runs and availability checks immediately before actual publication, in dependency order.
+- [ ] Reproduce and smoke-test the distribution artifact from the final authorized release commit; verify checksum and notices.
 
-### Final pre-release gates
-
-- [x] Owner approved MIT OR Apache-2.0, project license files and package metadata applied.
-- [x] Confirmed version consistency and exact internal dependency requirements.
-- [x] Checked crates.io API for all four names. HTTP 404 at the time of checking.
-- [x] Fresh local formatting, strict Clippy, debug/release tests, documentation and release build pass.
-- [x] Generated RGB8/RGBA8/grayscale8 fixture smoke test passes against fresh and extracted distribution binary.
-- [x] Extended coverage-guided fuzzing completed without a reported crash or timeout.
-- [x] Fresh macOS arm64 build has no previous stripping warning.
-- [x] Local installation and Rust facade example executed successfully.
-- [x] All package listings reviewed. Independently distributable aleapix-format packaged and built successfully.
-- [x] macOS arm64 artifact created, extracted, signed-code check and CLI smoke test passed. SHA-256 recorded.
-- [x] Documentation, community files, release notes and research index prepared.
-- [x] Remote Linux, Windows and Intel macOS suites passed. ARM64 macOS is locally verified; its remote runner allocation failed.
-- [ ] Registry-dependent packages must be validated after predecessor packages become available. Publish settings remain disabled.
-- [ ] Explicit authorization for release commit, remote push, tag, publication and GitHub release.
-
-Public release decision remains NO-GO until mandatory gates are satisfied. Local experimental release candidate is verified.
+Public release remains NO-GO pending authorization, final CI and registry checks. Historical results below are retained for traceability.
 
 ## Remote alpha validation branch
 
-Owner authorization received for the validation branch and draft PR only. [Draft PR #1](https://github.com/ttp2410/aleapix/pull/1) targets main. Source commit 17a27ff822fc98515b4cf1af18654f3457627e71.
+Initial owner authorization covered creation of the validation branch and draft PR. [Draft PR #1](https://github.com/ttp2410/aleapix/pull/1) targets main. Source commit 17a27ff822fc98515b4cf1af18654f3457627e71.
 
 | Runner | Push run | PR run |
 |---|---|---|
@@ -72,4 +59,4 @@ Validated source/workflow commit af40986102a1a16ef848937f87db7c80a6b7da50.
 
 All six jobs completed successfully with every one of their 17 recorded steps passing, including Rust setup, version inspection, formatting, Clippy, both test profiles, documentation, release build, smoke, format package build and package listings. The terminal outcomes are preserved in [remote CI evidence](../results/alpha-release/remote-ci-intel-final.json).
 
-The macOS arm64 hosted jobs were cancelled due to capacity before runner assignment, while the local arm64 build and smoke remain verified. The public release recommendation remains NO-GO pending the sequential registry-chain verification and separate owner release authorization. Draft PR #1 remains open and unmerged.
+The macOS arm64 hosted jobs were cancelled due to capacity before runner assignment, while the local arm64 build and smoke remain verified. At that validation stage, sequential registry checks and separate release authorization remained pending. Draft PR #1 remains open and unmerged.

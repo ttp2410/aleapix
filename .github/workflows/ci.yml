@@ -21,7 +21,7 @@ jobs:
       - run: cargo doc --workspace --no-deps --locked
       - run: cargo build --workspace --release --locked
       - run: cargo test --locked --release -p aleapix-cli --test release_smoke -- --nocapture
-      - run: cargo package -p aleapix-format --allow-dirty
-      - run: cargo package -p aleapix-core --list --allow-dirty
-      - run: cargo package -p aleapix-cli --list --allow-dirty
-      - run: cargo package -p aleapix --list --allow-dirty
+      - run: cargo package --workspace --locked --allow-dirty
+      - run: cargo package -p aleapix-core --list --locked --allow-dirty
+      - run: cargo package -p aleapix-cli --list --locked --allow-dirty
+      - run: cargo package -p aleapix --list --locked --allow-dirty

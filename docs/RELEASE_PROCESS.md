@@ -11,10 +11,11 @@ python3 scripts/validate_release.py results/alpha-repeat
 cargo test --release --locked -p aleapix-cli --test release_smoke -- --nocapture
 cargo run --locked --example quick_start -- /tmp/aleapix-quick-start.alp
 cargo install --path crates/aleapix-cli --locked
-cargo package -p aleapix-format --allow-dirty
-cargo package -p aleapix-core --list --allow-dirty
-cargo package -p aleapix-cli --list --allow-dirty
-cargo package -p aleapix --list --allow-dirty
+cargo package --workspace --locked --allow-dirty
+cargo publish --dry-run -p aleapix-format --locked --allow-dirty
+cargo package -p aleapix-core --list --locked --allow-dirty
+cargo package -p aleapix-cli --list --locked --allow-dirty
+cargo package -p aleapix --list --locked --allow-dirty
 ```
 
 The extended target can be run with the installed cargo-fuzz and nightly:
@@ -37,25 +38,22 @@ The artifact script checks the extracted executable with the release smoke test 
 
 ## Owner-authorized remote validation
 
-The implementation and research history are currently uncommitted on main. Review the staged-file inventory before any Git operation. The raw datasets are ignored. Preserve history and do not force push. After owner approval to create a validation branch and push code, the following commands provide the proposed route:
+The reviewed implementation and research history are committed on `codex/alpha-release-validation`. [Draft PR #1](https://github.com/ttp2410/aleapix/pull/1) targets main. Owner authorization covers preparation, commits, pushes and CI validation on this branch. Review staged changes, preserve history and use ordinary pushes.
 
 ```sh
-git switch -c codex/alpha-release-validation
+git switch codex/alpha-release-validation
 git status --short --ignored
-git add .github .gitignore Cargo.toml Cargo.lock README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md LICENSE-APACHE LICENSE-MIT crates src examples scripts docs benchmarks experiments research results datasets/README.md fuzz/Cargo.toml fuzz/Cargo.lock fuzz/fuzz_targets fuzz/corpus
 git diff --cached --stat
 git diff --cached --check
-git commit -m "Prepare experimental Aleapix alpha"
-git push -u origin codex/alpha-release-validation
-gh pr create --draft --base main --head codex/alpha-release-validation --title "Prepare experimental alpha" --body "Run the release validation matrix and review release gates."
+git push origin codex/alpha-release-validation
 gh run list --branch codex/alpha-release-validation
 ```
 
-Review the specific run with gh run view RUN_ID and gh run watch RUN_ID --exit-status. Check each macOS, Linux and Windows job. Resolve failures before claiming platform support. CI is currently configured with 1.99.1 but actual runner toolchain availability remains to be demonstrated. The documentation URL points at the intended main branch after approved upload. Recheck public name availability immediately before publication.
+Review the specific run with `gh run view RUN_ID` and `gh run watch RUN_ID --exit-status`. Verify all jobs on Ubuntu, Windows and macOS 15 Intel with Rust 1.99.1. Local macOS ARM64 validation is recorded separately. Recheck public name availability immediately before publication. Review historical machine-local paths and Git author metadata with the owner before making the repository public.
 
 ## Owner-authorized publication
 
-After review, approve and merge the validation changes. Obtain separate authorization for release/publication. Change only the four workspace crates' publish settings from false to the explicit crates-io registry, verify the license metadata and re-run the full checks. Review and commit those manifest changes on the final approved release branch. Once remote validation has passed and main contains the exact release commit:
+The four runtime manifests now explicitly allow crates.io publication. Research and fuzz packages retain `publish = false`. Cargo workspace packaging builds the four archives against a temporary local registry, while actual registry installation requires the predecessor versions to become available on crates.io. Obtain separate owner authorization for merging, public distribution, publication, tagging and release creation. Once remote validation has passed and main contains the exact authorized release commit:
 
 ```sh
 git switch main

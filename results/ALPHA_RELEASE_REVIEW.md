@@ -10,7 +10,7 @@ All four runtime workspace packages use 0.1.0-alpha.1, Rust edition 2024, and ru
 
 ## 3. Completed checks
 
-The audit found no AGENTS.md in the repository or its immediate parent, and the current Git main branch has only the initial commit with substantial uncommitted project files. Prior research files remain available. The manifest review fixed path-only dependencies by pinning the exact version alongside each path, added repository/documentation URLs, metadata and explicit root-anchored package include rules. The local CLI and Rust API smoke examples passed. The registry documentation URL refers to the intended repository docs after upload.
+The audit found no AGENTS.md in the repository or its immediate parent, and the initial audit took place before project files were committed on the validation branch. Prior research files remain available. The manifest review fixed path-only dependencies by pinning the exact version alongside each path, added repository/documentation URLs, metadata and explicit root-anchored package include rules. The local CLI and Rust API smoke examples passed. The registry documentation URL refers to the intended repository docs after upload.
 
 ## 4. Local validation
 
@@ -40,7 +40,7 @@ The [log](alpha-release/fuzz-release.log) and generated corpus remain available.
 
 The registry API returned HTTP 404 for aleapix, aleapix-core, aleapix-format and aleapix-cli during this check. These exact names were absent at query time, with reservation and ownership still subject to registry rules. The [package status](alpha-release/package-status.tsv) records all results. Package listings of all four passed after anchoring include patterns to the crate root. Historical data, benchmarks, release archives, generated notices outside the crate and fuzz artifacts are excluded. Licenses and fixtures are included. An initial root include pattern picked up nested license notices; the final anchored allowlist fixed this.
 
-aleapix-format packaged and compiled from its packaged source successfully. aleapix-core, aleapix-cli and aleapix package validation fails because their exact registry-pinned predecessor packages do not exist yet. This is an unpublished dependency resolution failure, not a local compilation failure. A workspace package attempt also stopped on the missing predecessor. No dependency override masked the issue. Standalone cargo package is the equivalent packaging check for format. Publication dry run is deferred until publication settings are enabled with authorization. The dependency order is format, core, then facade and CLI. All packages remain publish=false.
+aleapix-format packaged and compiled from its packaged source successfully. aleapix-core, aleapix-cli and aleapix package validation fails because their exact registry-pinned predecessor packages do not exist yet. This is an unpublished dependency resolution failure, not a local compilation failure. A workspace package attempt also stopped on the missing predecessor. No dependency override masked the issue. Standalone cargo package is the equivalent packaging check for format. Publication dry run is deferred until publication settings are enabled with authorization. The dependency order is format, core, then facade and CLI. At that stage all packages used `publish = false`. See section 16 for the subsequent preparation and successful workspace package build.
 
 ## 8. Distribution artifact
 
@@ -62,7 +62,7 @@ The archive and API remain experimental. Supported normalized pixels are preserv
 
 ## 12. Remaining blockers
 
-Remote Linux, Windows and Intel macOS checks passed. Hosted ARM64 macOS runner checks were cancelled for capacity, but local ARM64 validation passed. Explicit release authorization is still absent. The full source package publication chain can only be verified once each predecessor version is available on the registry. All local supported correctness checks passed. A project license is now approved. Release documentation and proposed commands are ready for owner review.
+Remote Linux, Windows and Intel macOS checks passed. Hosted ARM64 macOS runner checks were cancelled for capacity, but local ARM64 validation passed. Explicit release authorization is still absent. Live registry installation and sequential publication checks require each predecessor version to become available on crates.io. Section 16 records the subsequent full workspace package verification. All local supported correctness checks passed. A project license is now approved. Release documentation and proposed commands are ready for owner review.
 
 ## 13. Exact publication steps
 
@@ -99,3 +99,22 @@ Source/workflow commit af40986102a1a16ef848937f87db7c80a6b7da50 was validated by
 Both workflow conclusions were success. Each of the six jobs had all 17 recorded steps complete successfully. This verifies the Rust 1.99.1 runner setup and all configured required checks for the tested platforms. The [initial ARM64 cancellation annotations](alpha-release/remote-ci-arm64-final.json) and [successful retry evidence](alpha-release/remote-ci-intel-final.json) are retained. The adjustment changed only the CI runner label. There were no runtime or architectural changes.
 
 The remote validation gate is met on the three requested operating systems, with the macOS architecture distinction noted. Hosted ARM64 macOS remains unverified; the macOS ARM64 artifact passed the local smoke. The draft PR remains open and unmerged. The recommendation remains NO-GO for public release because registry-chain verification and separate owner release authorization still apply.
+
+## 16. Final alpha preparation
+
+The owner subsequently authorized updates to the existing validation branch and enabling publication settings for the four runtime crates. PR #1 was inspected at dc13ff4712150abaf4c49dec57ff076639d1b9d7 and remained open, draft, unmerged, targeting main, with the previously successful CI runs. The repository remains private.
+
+The tracked tree audit covered 936 files (42,615,007 bytes), including the contents of the compressed source snapshot and compressed metrics. No matching private-key, common token or credential-assignment patterns or native executable signatures were found. The only tracked dataset entry is its provenance README. Generated ALP fixtures, fuzz corpus, research tables and dependency notices are retained. Historical local paths occur in 30 files, predominantly logs and checksum manifests, and Git commits contain author identity metadata. These are preserved as historical evidence. Owner review of this information is a visibility-change gate. The current publication scope contains only the root-anchored crate allowlists, not historical research logs or external raw dataset assets.
+
+All runtime crates now declare `publish = ["crates-io"]`, version 0.1.0-alpha.1, Rust 1.99.1 and MIT OR Apache-2.0. Exact internal version pins and Cargo.lock are unchanged. The experimental and fuzz crates still disable publication. The API and sparse index both returned HTTP 404 for all four package names using an identified HTTP user agent, after an initial anonymous API attempt returned HTTP 403. This is a point-in-time absence check and does not reserve names.
+
+| Package | API / sparse index | Packaged files | Compressed size | Verification |
+|---|---|---:|---:|---|
+| aleapix-format | 404 / 404 | 8 | 9.6 KiB | PASS |
+| aleapix-core | 404 / 404 | 14 | 19.0 KiB | PASS |
+| aleapix | 404 / 404 | 10 | 12.4 KiB | PASS |
+| aleapix-cli | 404 / 404 | 12 | 16.1 KiB | PASS |
+
+`cargo package --workspace --locked --allow-dirty` now succeeds with publication enabled, packaging the complete dependency chain and compiling each archive against Cargo's temporary local registry. All four locked package listings passed and include the dual licenses. The omitted core research-only benchmark examples produce expected Cargo packaging warnings. `cargo publish --dry-run -p aleapix-format --locked --allow-dirty` passed with Cargo explicitly aborting upload due to dry run. This removes the prior local package-chain build gap. Live crates.io propagation and sequential registry dry runs still require separate explicit publication authorization and the predecessor crate releases. The CI matrix now packages the whole workspace with locked dependencies. Remote results are pending for this preparation commit.
+
+NO-GO for public release until the final CI matrix, owner authorization, historical metadata review, sequential registry verification and final-commit distribution artifact checks are complete.

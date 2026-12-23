@@ -2,6 +2,8 @@
 
 Version 0.1.0-alpha.1, proposed tag v0.1.0-alpha.1. All four public-facing crates use this version and exact internal registry requirements alongside local paths. The dependency order is aleapix-format, aleapix-core, then aleapix (facade) and aleapix-cli in either order. The CLI executable is aleapix. The research and fuzz packages remain private.
 
+**Registry publication completed for 0.1.0-alpha.1.** All four versions were published and verified from clean source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156`. The [publication record](../results/ALPHA_RELEASE_REVIEW.md#17-owner-authorized-cratesio-publication) includes the exact checksums and independent installation results. The publication commands below describe the completed procedure. Retain the existing published versions. Git tagging, GitHub prerelease creation and final distribution artifact verification remain pending separate owner authorization.
+
 ## Reproduce local preparation
 
 Use Rust 1.99.1, from the repository root. Each validation output directory must be new.
@@ -38,7 +40,7 @@ The artifact script checks the extracted executable with the release smoke test 
 
 ## Owner-authorized remote validation
 
-The reviewed implementation and research history are committed on `codex/alpha-release-validation`. [Draft PR #1](https://github.com/ttp2410/aleapix/pull/1) targets main. Owner authorization covers preparation, commits, pushes and CI validation on this branch. Review staged changes, preserve history and use ordinary pushes.
+The reviewed implementation and research history were committed on `codex/alpha-release-validation` and [PR #1](https://github.com/ttp2410/aleapix/pull/1) was merged into main. The fully merged validation branch was subsequently deleted. The following commands record the historical validation workflow. Use main and the recorded CI runs for the published alpha.
 
 ```sh
 git switch codex/alpha-release-validation

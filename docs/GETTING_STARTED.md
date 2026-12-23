@@ -1,6 +1,12 @@
 # Getting started
 
-Build locally with Rust 1.99.1 and Cargo.
+Install the published experimental alpha with Rust 1.99.1 and Cargo.
+
+```sh
+cargo install aleapix-cli --version 0.1.0-alpha.1 --locked
+```
+
+To install from a repository checkout, use the path-based command below.
 
 ```sh
 cargo install --path crates/aleapix-cli --locked
@@ -43,4 +49,4 @@ Omit --webp to retain the ALP 0.1 method family. WebP is considered only in non-
 
 ## Alpha release preparation
 
-The owner has approved MIT OR Apache-2.0. The local installation command above was verified using an isolated installation root. The library facade example lives in examples/quick_start.rs and runs with cargo run --example quick_start -- NEW_ARCHIVE. The planned registry package names are aleapix, aleapix-core, aleapix-format and aleapix-cli. Registry installation remains unavailable until publication. See RELEASE_PROCESS.md for the dependency order and remaining release steps.
+The owner has approved MIT OR Apache-2.0. The local installation command above was verified using an isolated installation root. The library facade example lives in examples/quick_start.rs and runs with cargo run --example quick_start -- NEW_ARCHIVE. The four packages aleapix, aleapix-core, aleapix-format and aleapix-cli are published at 0.1.0-alpha.1. Add `aleapix = "=0.1.0-alpha.1"` to a consuming project. Registry-only API compilation and CLI installation passed on macOS ARM64. See [the alpha release review](../results/ALPHA_RELEASE_REVIEW.md#17-owner-authorized-cratesio-publication) for evidence and remaining GitHub release steps.

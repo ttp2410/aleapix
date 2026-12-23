@@ -2,7 +2,7 @@
 
 ## 1. Executive summary
 
-Aleapix 0.1.0-alpha.1 passed the local pre-release suite on macOS arm64 and a local distribution candidate was built, extracted and smoke-tested. The repository owner explicitly selected MIT OR Apache-2.0. License texts are installed at the root and in each intended public crate. The extended fuzz campaign completed 3,160,942 executions in 61 seconds without a reported crash or timeout. Public release is **NO-GO** pending registry-chain validation and explicit release authorization. The remote retry passed Linux, Windows and Intel macOS (section 15).
+Aleapix 0.1.0-alpha.1 passed the local pre-release suite on macOS arm64 and a local distribution candidate was built, extracted and smoke-tested. The repository owner explicitly selected MIT OR Apache-2.0. License texts are installed at the root and in each intended public crate. The extended fuzz campaign completed 3,160,942 executions in 61 seconds without a reported crash or timeout. The remote retry passed Linux, Windows and Intel macOS (section 15). The subsequent public repository approval, registry publication and independent verification are recorded in section 17. The GitHub prerelease remains pending final artifact verification and separate owner authorization.
 
 ## 2. Version and format
 
@@ -128,3 +128,37 @@ All runtime crates now declare `publish = ["crates-io"]`, version 0.1.0-alpha.1,
 All six jobs completed successfully, with all 17 recorded steps succeeding in each job. The CI now validates all four packaged sources using the locked dependency chain and the temporary workspace registry. Rust 1.99.1 setup, version inspection, formatting, strict Clippy, debug and release tests, documentation, release build, CLI smoke and package listings all passed. The local macOS ARM64 suite also exited successfully, including 12 tests per profile, but the release-test output repeated the earlier `rust-objcopy` missing-libLLVM stripping warning. The fresh distribution build and extracted binary smoke must be repeated from the ultimately authorized release commit, with target-specific notices and checksums.
 
 GO for final alpha preparation on the tested platforms. NO-GO for public release until owner authorization, historical metadata review, sequential live registry verification and final-commit distribution artifact checks are complete. The hosted macOS ARM64 matrix has still not been validated. No merge, upload, tag, release or visibility change was made.
+
+## 17. Owner-authorized crates.io publication
+
+On 2026-12-23 UTC, the owner authorized sequential publication of Aleapix 0.1.0-alpha.1 to crates.io. The exact publication source commit was `0df1760fbebdc7dcf1af82b79c0fcba9527b1156` on public `main`. Local and remote main matched and the working tree was clean. [Main CI run 51242316693](https://github.com/ttp2410/aleapix/actions/runs/51242316693) succeeded with all 17 recorded steps on Ubuntu, Windows and macOS 15 Intel. Local `cargo test --workspace --release --locked` passed all 12 tests.
+
+### Package validation and publication sequence
+
+The four crate names returned HTTP 404 from both the registry API and sparse index before publication. All four declared version 0.1.0-alpha.1, Rust 1.99.1 and MIT OR Apache-2.0, with exact internal version requirements. Locked workspace packaging built all four archives. Inspection checked the root-anchored package include lists, matching license texts, normalized manifest requirements, locked Aleapix dependency versions, clean source SHA in `.cargo_vcs_info.json`, and confirmed no matching credential patterns, private paths, datasets, local binaries or research artifacts. The included ALP fixtures are synthetic tests. The intentionally omitted core benchmark examples generated expected Cargo packaging warnings.
+
+For each crate, `cargo package -p NAME --locked`, `cargo publish --dry-run --locked -p NAME`, and `cargo publish --locked -p NAME` succeeded sequentially using Cargo's existing authentication, without `--no-verify` or `--allow-dirty`. The dry runs explicitly aborted upload. Each upload completed, Cargo waited for availability, the exact registry entry was verified as unyanked in the API and sparse index, the downloaded archive was checked against the local SHA-256 and published checksum, and an independent `cargo info --registry crates-io NAME@0.1.0-alpha.1` resolved that version before continuing.
+
+| Published package | UTC publication time | Archive bytes | Files | SHA-256 |
+|---|---|---:|---:|---|
+| [aleapix-format 0.1.0-alpha.1](https://crates.io/crates/aleapix-format/0.1.0-alpha.1) | 2026-12-23T04:13:36.075768Z | 9,782 | 8 | `be5d05ec955740cd28691546d5953f1376e85c4c5b1ddf18f386d9a909efc177` |
+| [aleapix-core 0.1.0-alpha.1](https://crates.io/crates/aleapix-core/0.1.0-alpha.1) | 2026-12-23T04:14:32.737673Z | 19,471 | 14 | `e6b48ada460a38a4253e0745432079963286606616101402f4dcedf44982736a` |
+| [aleapix 0.1.0-alpha.1](https://crates.io/crates/aleapix/0.1.0-alpha.1) | 2026-12-23T04:14:52.455487Z | 14,301 | 10 | `0eba8ce44eae16522418d36fed8348ec06215f62597b0dc82cfa174b4484f8d0` |
+| [aleapix-cli 0.1.0-alpha.1](https://crates.io/crates/aleapix-cli/0.1.0-alpha.1) | 2026-12-23T04:15:13.545936Z | 16,498 | 12 | `cf0544fb267eae04e0c9ee47ab3a148bf31e090350400aad1a32cb0a7759985c` |
+
+All four downloaded archives contain the original clean source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156`. The verified registry dependency chain is `aleapix-core` → `aleapix-format`, and `aleapix` and `aleapix-cli` → `aleapix-core`, each pinned to `=0.1.0-alpha.1`. No source version has been changed or republished.
+
+### Independent registry consumer and CLI installation
+
+A temporary Cargo project outside the Aleapix repository used only this dependency declaration.
+
+```toml
+[dependencies]
+aleapix = "=0.1.0-alpha.1"
+```
+
+`cargo generate-lockfile`, `cargo metadata --format-version 1 --locked` and `cargo run --locked` succeeded. The lockfile and metadata confirmed all three Aleapix library crates resolved from `registry+https://github.com/rust-lang/crates.io-index` at 0.1.0-alpha.1 with the published checksums. The program created a three-image RGB archive with weights 80, 15 and 5, then checked all decoded images, verified the weights, performed a random draw and verified the archive. Exact reconstruction passed for all three images. The consumer lockfile selected compatible newer transitive versions independently from the release workspace.
+
+The registry CLI was installed in an isolated temporary prefix using `cargo install --registry crates-io --locked --version 0.1.0-alpha.1 --root TEMP_PREFIX aleapix-cli`. The executable reported `aleapix-cli 0.1.0-alpha.1`. `--help` listed pack, inspect, extract, random, unpack and verify. `ALEAPIX_SMOKE_BINARY=TEMP_PREFIX/bin/aleapix cargo test --release --locked -p aleapix-cli --test release_smoke -- --nocapture` passed against the installed registry binary on macOS ARM64. The test checked exact RGB8, RGBA8 (including hidden RGB at zero alpha) and grayscale8 reconstruction, zero-weight exclusion, repeatable seeded retrieval, unpack, decoding of ALP 0.1 and 0.2 fixtures, and expected refusal of existing output paths, an invalid index and a corrupted payload. The installed CLI also verified the archive created by the independent Rust program. These registry-install results are from macOS ARM64. Remote CI covers Linux, Windows and Intel macOS as documented above.
+
+**Publication result: GO / 4 of 4 packages published and verified.** The published packages preserve the source and package contents from the validated pre-publication commit, including their pre-publication README wording. Repository documentation was subsequently updated to report actual registry availability. Final distribution artifact verification and separately authorized Git tagging and GitHub prerelease creation remain pending. No tag or GitHub Release has been created. No crates were yanked or republished.

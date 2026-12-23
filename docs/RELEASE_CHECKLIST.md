@@ -1,6 +1,6 @@
 # Experimental alpha checklist
 
-The release candidate remains 0.1.0-alpha.1. Local builds, fixture decoding, tests, package contents, dependency declarations, benchmark reproduction and platform validation are required for the assessment. The owner approved MIT OR Apache-2.0. Registry publication and public distribution require separate approval.
+The registry alpha is 0.1.0-alpha.1. Local builds, fixture decoding, tests, package contents, dependency declarations, benchmark reproduction and platform validation are required for the assessment. The owner approved MIT OR Apache-2.0, public repository visibility and registry publication. Git tagging and GitHub Release creation still require separate authorization.
 
 ## Completed preparation
 
@@ -22,13 +22,14 @@ The release candidate remains 0.1.0-alpha.1. Local builds, fixture decoding, tes
 - [x] All four packages built from packaged source with Cargo's temporary workspace registry and locked dependencies.
 - [x] Format crate publication dry run passed without uploading.
 - [x] Full CI matrix on preparation commit `5fce1efdd6e6677aae595fea9901aeb687f36566`. All six jobs and 17 steps per job passed (see section 16 of the release review).
-- [ ] Owner review of historical local paths and Git author metadata before public repository visibility.
+- [x] Owner approved the historical privacy findings. Public repository visibility was authorized and verified.
 - [x] Separate owner authorization for merging PR #1 into main received and executed.
-- [ ] Separate owner authorization for publication, tagging, release creation and any visibility change.
-- [ ] Sequential registry dry runs and availability checks immediately before actual publication, in dependency order.
+- [x] Separate owner authorization for crates.io publication received and executed.
+- [ ] Separate owner authorization for Git tagging and GitHub Release creation.
+- [x] Sequential locked package verification, publication dry runs, uploads and exact registry availability checks completed in dependency order.
 - [ ] Reproduce and smoke-test the distribution artifact from the final authorized release commit; verify checksum and notices.
 
-Public release remains NO-GO pending owner authorization, historical metadata review, live registry checks and final artifact verification. Historical results below are retained for traceability.
+Registry publication and independent installation verification passed. The GitHub prerelease remains pending final artifact verification and owner authorization. Historical results below are retained for traceability.
 
 ## Remote alpha validation branch
 
@@ -46,7 +47,7 @@ Both completed Linux and Windows jobs installed Rust 1.99.1 and passed all confi
 - [x] Created and pushed the authorized validation branch and opened draft PR #1.
 - [x] Remote Linux and Windows suites passed.
 - [x] Remote macOS suite passed on the Intel retry.
-- [ ] Registry chain publication checks and separate owner release authorization.
+- [x] Registry chain publication checks and separate owner publication authorization (subsequently completed).
 
 ### Successful retry
 
@@ -81,3 +82,23 @@ The macOS arm64 hosted jobs were cancelled due to capacity before runner assignm
 The successful main run included Rust 1.99.1 setup and inspection, formatting, strict Clippy, debug and release tests, documentation, release build, CLI smoke, locked workspace package verification and package listings. Hosted macOS ARM64 remains unverified; local ARM64 testing passed. The merge and main validation gate is complete. GO for proceeding to the next owner-authorized release preparation step. Public release remains NO-GO pending the separate owner authorizations, registry checks, historical metadata review before changing visibility, and final release artifact verification listed above.
 
 No registry publication, tag, GitHub Release, visibility change or validation branch deletion occurred.
+
+## Crates.io publication and independent verification
+
+Publication source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156` was clean and synchronized with public `main`. [CI run 51242316693](https://github.com/ttp2410/aleapix/actions/runs/51242316693) passed all 17 steps on Ubuntu, Windows and macOS 15 Intel. The owner explicitly authorized publishing all four crates.
+
+- [x] Rechecked all four names against the API and sparse index before publication (all returned HTTP 404).
+- [x] Local release workspace tests passed. Locked workspace packaging succeeded and the four archive allowlists, exact internal registry pins, dual-license texts, clean VCS source metadata and credential-pattern scans were verified.
+- [x] Published in the authorized order using `cargo package --locked`, `cargo publish --dry-run --locked` and `cargo publish --locked` for each package. Each predecessor was available before its dependent package was published.
+- [x] Verified each unyanked version through the crates.io API, sparse index, downloaded archive checksum and `cargo info --registry crates-io`. Cargo used its existing authenticated session.
+- [x] An independent Rust project with `aleapix = "=0.1.0-alpha.1"` resolved the facade, core and format from crates.io. Indexed and random retrieval and verification reconstructed all three test images exactly.
+- [x] `cargo install --registry crates-io --locked --version 0.1.0-alpha.1 aleapix-cli` installed the registry CLI in an isolated prefix. The CLI reported 0.1.0-alpha.1 and the existing release smoke test passed using the installed executable, including all expected rejection cases. The published CLI also verified the independent Rust project's archive.
+
+| Package | Version | Publication result |
+|---|---|---|
+| [aleapix-format](https://crates.io/crates/aleapix-format/0.1.0-alpha.1) | `0.1.0-alpha.1` | PASS |
+| [aleapix-core](https://crates.io/crates/aleapix-core/0.1.0-alpha.1) | `0.1.0-alpha.1` | PASS |
+| [aleapix](https://crates.io/crates/aleapix/0.1.0-alpha.1) | `0.1.0-alpha.1` | PASS |
+| [aleapix-cli](https://crates.io/crates/aleapix-cli/0.1.0-alpha.1) | `0.1.0-alpha.1` | PASS |
+
+See section 17 of the [alpha release review](../results/ALPHA_RELEASE_REVIEW.md) for the registry checksums, timestamps and verification details. Crates.io publication is complete. Final distribution artifact reproduction, tag and GitHub prerelease authorization remain pending. No tag or GitHub Release was created.

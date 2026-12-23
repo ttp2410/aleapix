@@ -58,15 +58,23 @@ See [profiles and API design](docs/API_DESIGN.md) for selection behavior and [fo
 
 ## Quick Start
 
-### Install from source
+### Install from crates.io
 
-Requires the verified Rust 1.99.1 toolchain and a C toolchain for Zstandard. Aleapix is an **experimental alpha candidate**. Registry installation is pending crates.io publication.
+Requires the verified Rust 1.99.1 toolchain and a C toolchain for Zstandard. Aleapix **0.1.0-alpha.1** is an experimental alpha published on crates.io.
+
+```sh
+cargo install aleapix-cli --version 0.1.0-alpha.1 --locked
+aleapix --help
+```
+
+[aleapix-cli on crates.io](https://crates.io/crates/aleapix-cli/0.1.0-alpha.1) · [Library on crates.io](https://crates.io/crates/aleapix/0.1.0-alpha.1)
+
+### Build from source
 
 ```sh
 git clone https://github.com/ttp2410/aleapix.git
 cd aleapix
 cargo install --path crates/aleapix-cli --locked
-aleapix --help
 ```
 
 ### CLI
@@ -93,11 +101,11 @@ Use your own directory of PNG/JPEG images in place of `docs/assets/demo`. Omit `
 
 ### Rust API
 
-Use the `aleapix` facade as a local path dependency in your own Cargo project. Adjust the path to your checkout.
+Use the published `aleapix` facade in your own Cargo project.
 
 ```toml
 [dependencies]
-aleapix = { path = "../aleapix" }
+aleapix = "=0.1.0-alpha.1"
 ```
 
 ```rust

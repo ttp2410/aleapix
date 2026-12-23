@@ -20,8 +20,15 @@ aleapix verify assets.alp
 
 Use a JSON array such as [80,15,5] matching the lexicographically sorted paths. Omit weights for uniform sampling. Every output path must be new. Unpack uses numbered filenames and requires a fresh directory. File extensions PNG/JPG/JPEG are accepted in a directory. Inputs with unsupported pixel formats produce errors.
 
+Add the published facade to your Cargo project.
+
+```toml
+[dependencies]
+aleapix = "=0.1.0-alpha.1"
+```
+
 ```rust
-use aleapix_core::{Archive, Encoder, EncodeOptions, Image, Result};
+use aleapix::{Archive, Encoder, EncodeOptions, Image, Result};
 fn main() -> Result<()> {
     let mut encoder = Encoder::new(EncodeOptions::default());
     for (v, w) in [(20,80),(30,15),(40,5)] {
@@ -34,7 +41,7 @@ fn main() -> Result<()> {
     archive.verify()
 }
 ```
-Use the same pattern for game skins, expression variants and product color variants. For deterministic draws pass a seeded rand 0.9 RNG to decode_random_with. For changed request weights use decode_with_weights. Changing weights in the serialized archive currently requires writing a new archive.
+Use the same pattern for game skins, expression variants and product color variants. For deterministic draws, add `rand = "0.9"` to your dependencies and pass a seeded RNG to `decode_random_with`. For changed request weights use `decode_with_weights` with a compatible RNG. Changing weights in the serialized archive currently requires writing a new archive.
 
 ### Phase 5.1 options
 
@@ -49,4 +56,4 @@ Omit --webp to retain the ALP 0.1 method family. WebP is considered only in non-
 
 ## Alpha release preparation
 
-The owner has approved MIT OR Apache-2.0. The local installation command above was verified using an isolated installation root. The library facade example lives in examples/quick_start.rs and runs with cargo run --example quick_start -- NEW_ARCHIVE. The four packages aleapix, aleapix-core, aleapix-format and aleapix-cli are published at 0.1.0-alpha.1. Add `aleapix = "=0.1.0-alpha.1"` to a consuming project. Registry-only API compilation and CLI installation passed on macOS ARM64. See [the alpha release review](../results/ALPHA_RELEASE_REVIEW.md#17-owner-authorized-cratesio-publication) for evidence and remaining GitHub release steps.
+The owner has approved MIT OR Apache-2.0. The local installation command above was verified using an isolated installation root. The library facade example lives in examples/quick_start.rs and runs with cargo run --example quick_start -- NEW_ARCHIVE. The four packages aleapix, aleapix-core, aleapix-format and aleapix-cli are published at 0.1.0-alpha.1. Registry-only API compilation and CLI installation passed on macOS ARM64. See [the alpha release review](../results/ALPHA_RELEASE_REVIEW.md#17-owner-authorized-cratesio-publication) for evidence and remaining GitHub release steps.

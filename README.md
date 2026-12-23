@@ -67,7 +67,9 @@ cargo install aleapix-cli --version 0.1.0-alpha.1 --locked
 aleapix --help
 ```
 
-[aleapix-cli on crates.io](https://crates.io/crates/aleapix-cli/0.1.0-alpha.1) · [Library on crates.io](https://crates.io/crates/aleapix/0.1.0-alpha.1)
+[aleapix-cli on crates.io](https://crates.io/crates/aleapix-cli/0.1.0-alpha.1) · [Library on crates.io](https://crates.io/crates/aleapix/0.1.0-alpha.1) · [GitHub pre-release](https://github.com/ttp2410/aleapix/releases/tag/v0.1.0-alpha.1)
+
+Apple Silicon macOS users can also download the [verified ARM64 archive](https://github.com/ttp2410/aleapix/releases/download/v0.1.0-alpha.1/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz) and [SHA256SUMS](https://github.com/ttp2410/aleapix/releases/download/v0.1.0-alpha.1/SHA256SUMS). See the [release notes](docs/releases/v0.1.0-alpha.1.md) for verification and extraction commands.
 
 ### Build from source
 

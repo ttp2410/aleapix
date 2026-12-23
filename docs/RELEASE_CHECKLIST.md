@@ -1,6 +1,6 @@
 # Experimental alpha checklist
 
-The registry alpha is 0.1.0-alpha.1. Local builds, fixture decoding, tests, package contents, dependency declarations, benchmark reproduction and platform validation are required for the assessment. The owner approved MIT OR Apache-2.0, public repository visibility and registry publication. Git tagging and GitHub Release creation still require separate authorization.
+The registry alpha is 0.1.0-alpha.1. Local builds, fixture decoding, tests, package contents, dependency declarations, benchmark reproduction and platform validation are required for the assessment. The owner approved MIT OR Apache-2.0, public repository visibility and registry publication. The owner subsequently authorized Git tagging and GitHub prerelease creation. The public prerelease verification is recorded below.
 
 ## Completed preparation
 
@@ -25,11 +25,11 @@ The registry alpha is 0.1.0-alpha.1. Local builds, fixture decoding, tests, pack
 - [x] Owner approved the historical privacy findings. Public repository visibility was authorized and verified.
 - [x] Separate owner authorization for merging PR #1 into main received and executed.
 - [x] Separate owner authorization for crates.io publication received and executed.
-- [ ] Separate owner authorization for Git tagging and GitHub Release creation.
+- [x] Separate owner authorization for Git tagging and GitHub prerelease creation received and executed.
 - [x] Sequential locked package verification, publication dry runs, uploads and exact registry availability checks completed in dependency order.
-- [ ] Reproduce and smoke-test the distribution artifact from the final authorized release commit; verify checksum and notices.
+- [x] Reproduced and smoke-tested the distribution artifact from the published source commit. Verified checksum, notices and public download.
 
-Registry publication and independent installation verification passed. The GitHub prerelease remains pending final artifact verification and owner authorization. Historical results below are retained for traceability.
+Registry publication, independent installation verification and the [public GitHub prerelease](https://github.com/ttp2410/aleapix/releases/tag/v0.1.0-alpha.1) are complete. Historical results below are retained for traceability.
 
 ## Remote alpha validation branch
 
@@ -101,4 +101,21 @@ Publication source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156` was clean a
 | [aleapix](https://crates.io/crates/aleapix/0.1.0-alpha.1) | `0.1.0-alpha.1` | PASS |
 | [aleapix-cli](https://crates.io/crates/aleapix-cli/0.1.0-alpha.1) | `0.1.0-alpha.1` | PASS |
 
-See section 17 of the [alpha release review](../results/ALPHA_RELEASE_REVIEW.md) for the registry checksums, timestamps and verification details. Crates.io publication is complete. Final distribution artifact reproduction, tag and GitHub prerelease authorization remain pending. No tag or GitHub Release was created.
+See section 17 of the [alpha release review](../results/ALPHA_RELEASE_REVIEW.md) for the registry checksums, timestamps and verification details. Crates.io publication is complete. At that stage, final distribution artifact reproduction and GitHub prerelease authorization were pending. The subsequent public release is recorded below.
+
+## First public experimental GitHub prerelease
+
+- [x] Owner authorized `v0.1.0-alpha.1`. Re-downloaded all four crates.io packages and verified the registry checksums, non-yanked status and identical source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156`.
+- [x] Reinstalled the published CLI and compiled the independent registry-only API project. Exact pixel reconstruction, embedded weights and CLI smoke passed.
+- [x] Fresh locked release build from a file-for-file verified Git snapshot of the published source commit completed using Rust 1.99.1 on macOS ARM64. Verified Mach-O architecture, code signature, executable version and CLI smoke.
+- [x] Packaged the executable, both project licenses, updated release notes and 195 dependency notice/inventory files. Notice coverage was verified for all 74 macOS target dependency packages. Normalized archive ownership metadata and verified the final extracted executable.
+- [x] Created and pushed annotated tag `v0.1.0-alpha.1` pointing at `0df1760fbebdc7dcf1af82b79c0fcba9527b1156`. The published packages and tag refer to the same source. The [full source CI run 51242316693](https://github.com/ttp2410/aleapix/actions/runs/51242316693) passed all 17 checks on Linux, Windows and Intel macOS. The [tag-triggered rerun](https://github.com/ttp2410/aleapix/actions/runs/51271674973) was initiated.
+- [x] Uploaded the macOS ARM64 archive and `SHA256SUMS` to a draft, verified the downloaded asset bytes, and published the first public [GitHub pre-release](https://github.com/ttp2410/aleapix/releases/tag/v0.1.0-alpha.1) on 2026-12-23T07:07:54Z.
+- [x] Both public downloads returned HTTP 200 without authentication. Verified the actual downloaded checksum file, archive bytes, executable code signature and full CLI smoke test.
+
+| Attached asset | Bytes | SHA-256 |
+|---|---:|---|
+| [aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz](https://github.com/ttp2410/aleapix/releases/download/v0.1.0-alpha.1/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz) | 1,222,224 | `09044f870cf16f81eb4ff42c2fdb51eeed5bcb43245995164ea1e04775caa84f` |
+| [SHA256SUMS](https://github.com/ttp2410/aleapix/releases/download/v0.1.0-alpha.1/SHA256SUMS) | 110 | `3fa0f8bef93b3c1b6bbf27c244d33d1a02a2c88ac50e25f060f70107c7956cb8` |
+
+The first experimental alpha is publicly released on crates.io and GitHub. Only the locally built and smoke-tested macOS ARM64 distribution is attached. No additional crate versions or platform binaries were published.

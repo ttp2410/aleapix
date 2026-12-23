@@ -2,7 +2,7 @@
 
 Version 0.1.0-alpha.1, proposed tag v0.1.0-alpha.1. All four public-facing crates use this version and exact internal registry requirements alongside local paths. The dependency order is aleapix-format, aleapix-core, then aleapix (facade) and aleapix-cli in either order. The CLI executable is aleapix. The research and fuzz packages remain private.
 
-**Registry publication completed for 0.1.0-alpha.1.** All four versions were published and verified from clean source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156`. The [publication record](../results/ALPHA_RELEASE_REVIEW.md#17-owner-authorized-cratesio-publication) includes the exact checksums and independent installation results. The publication commands below describe the completed procedure. Retain the existing published versions. Git tagging, GitHub prerelease creation and final distribution artifact verification remain pending separate owner authorization.
+**Registry publication completed for 0.1.0-alpha.1.** All four versions were published and verified from clean source commit `0df1760fbebdc7dcf1af82b79c0fcba9527b1156`. The [publication record](../results/ALPHA_RELEASE_REVIEW.md#17-owner-authorized-cratesio-publication) includes the exact checksums and independent installation results. The publication commands below describe the completed procedure. Retain the existing published versions. The owner subsequently authorized and verified the [GitHub prerelease](https://github.com/ttp2410/aleapix/releases/tag/v0.1.0-alpha.1), including the macOS ARM64 archive and [SHA256SUMS](https://github.com/ttp2410/aleapix/releases/download/v0.1.0-alpha.1/SHA256SUMS). The annotated tag points to the same exact publication source commit. These commands record the release procedure for traceability.
 
 ## Reproduce local preparation
 
@@ -78,15 +78,15 @@ cargo publish --dry-run -p aleapix-cli --locked
 cargo publish -p aleapix-cli --locked
 ```
 
-After the corresponding crates are published and the validated artifact is reproduced from the final commit, create the tag and GitHub release only with authorization:
+The published alpha was built and checked from the exact registry source commit. The following records the tag and release operation. A future distribution must be freshly built and verified with its own checksums and notices. The historical pre-release checksums in results/alpha-release are retained for research provenance. The public release has its own verified SHA256SUMS.
 
 ```sh
-git tag -a v0.1.0-alpha.1 -m "Aleapix first experimental alpha"
+git tag -a v0.1.0-alpha.1 0df1760fbebdc7dcf1af82b79c0fcba9527b1156 -m "Aleapix — First Experimental Alpha"
 git push origin v0.1.0-alpha.1
-gh release create v0.1.0-alpha.1 results/alpha-release/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz results/alpha-release/SHA256SUMS --title "Aleapix v0.1.0-alpha.1 — First Experimental Alpha" --notes-file docs/releases/v0.1.0-alpha.1.md --prerelease --verify-tag
+gh release create v0.1.0-alpha.1 VERIFIED_DIST/aleapix-v0.1.0-alpha.1-macos-aarch64.tar.gz VERIFIED_DIST/SHA256SUMS --title "Aleapix — First Experimental Alpha" --notes-file docs/releases/v0.1.0-alpha.1.md --prerelease --verify-tag
 ```
 
-Upload only artifacts built and smoke-tested for the final source, with matching checksums. Publish announcements only after confirming registry and artifact availability.
+The actual release was prepared as a draft, both uploaded assets were verified, and the pre-release was made public. See [the final review](../results/ALPHA_RELEASE_REVIEW.md#18-first-public-experimental-github-prerelease) for the recorded download verification. Keep the published tag and version history intact.
 
 ## Recovery
 
